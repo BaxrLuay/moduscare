@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modus Care — Disability Support Services</title>
+  <title>Modus Care | Disability Support Services</title>
   <meta name="description" content="Modus Care delivers personalised disability support services across Australia, helping participants live with independence, dignity, and genuine care." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,6 +53,12 @@
 
     /* ──────────── Container ──────────── */
     .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ──────────── Modal content ──────────── */
+    #modal-content p { color: var(--mfg); line-height: 1.8; font-size: 0.95rem; margin-bottom: 14px; }
+    #modal-content ul { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    #modal-content ul li { display: flex; align-items: flex-start; gap: 10px; color: var(--fg); font-size: 0.92rem; font-weight: 500; }
+    #modal-content ul li::before { content: '✓'; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--emerald); border: 2px solid var(--fg); font-size: 0.7rem; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
 
     /* ──────────── Dot pattern ──────────── */
     .dot-bg {
@@ -335,8 +341,12 @@
         grid-template-columns: 1fr !important;
         gap: 48px !important;
       }
-      .about-img-col .fb { display: none; } /* hide floating card to avoid overflow */
-      .about-copy { text-align: center; }
+      .about-img-col .fb { display: none; }
+      .about-grid { display: flex !important; flex-direction: column; }
+      .about-copy-wrap { display: contents; }
+      .about-copy-top  { order: 1; text-align: center; }
+      .about-img-col   { order: 2; }
+      .about-copy-bottom { order: 3; text-align: center; }
       .about-copy .section-label { justify-content: center; }
       .about-copy .check-row { text-align: left; }
       .about-copy .btn-stack,
@@ -362,14 +372,13 @@
       /* ── Why copy centre on mobile ── */
       .why-copy { text-align: center; }
       .why-copy .section-label { justify-content: center; }
-
       /* ── Why grid ── */
       .why-outer-grid {
         grid-template-columns: 1fr !important;
         gap: 40px !important;
       }
       .why-cards-grid {
-        grid-template-columns: 1fr 1fr !important;
+        grid-template-columns: 1fr !important;
         gap: 14px !important;
       }
 
@@ -380,8 +389,9 @@
         gap: 28px !important;
       }
       .approved-badges {
-        flex-direction: row !important;
+        flex-direction: column !important;
         width: 100% !important;
+        align-items: stretch !important;
       }
 
       /* ── Gallery ── */
@@ -544,7 +554,7 @@
 
         <!-- Body -->
         <p class="rv" style="font-size:1.05rem; color:var(--mfg); line-height:1.8; max-width:480px; margin-bottom:36px; transition-delay:0.14s;">
-          Modus Care delivers personalised disability support services across Australia. We're here to help you live the life you choose — with independence, dignity, and genuine care.
+          Modus Care delivers personalised disability support services across Australia. We're here to help you live the life you choose, with independence, dignity, and genuine care.
         </p>
 
         <!-- Buttons -->
@@ -561,8 +571,8 @@
           </div>
           <div style="width:2px; height:40px; background:var(--border);"></div>
           <div style="display:flex; align-items:center; gap:10px;">
-            <div style="width:44px; height:44px; border-radius:50%; background:var(--amber); border:2px solid var(--fg); display:flex; align-items:center; justify-content:center; box-shadow:3px 3px 0 var(--fg); font-family:'Outfit',sans-serif; font-weight:800; font-size:0.72rem; color:var(--fg); line-height:1; text-align:center;">10+</div>
-            <span style="font-size:0.88rem; color:var(--mfg); font-weight:500;">Years Exp.</span>
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--amber); border:2px solid var(--fg); display:flex; align-items:center; justify-content:center; box-shadow:3px 3px 0 var(--fg); font-family:'Outfit',sans-serif; font-weight:800; font-size:0.72rem; color:var(--fg); line-height:1; text-align:center;">24/7</div>
+            <span style="font-size:0.88rem; color:var(--mfg); font-weight:500;">Support</span>
           </div>
           <div style="width:2px; height:40px; background:var(--border);"></div>
           <div style="display:flex; align-items:center; gap:10px;">
@@ -679,43 +689,52 @@
         </div>
       </div>
 
-      <!-- RIGHT: copy -->
-      <div class="about-copy">
-        <div class="section-label rv" style="margin-bottom:20px;">Our Promise</div>
-        <h2 class="rv" style="font-weight:800; font-size:clamp(1.8rem,3vw,2.6rem); color:var(--fg); margin-bottom:18px; transition-delay:0.07s;">
-          Your journey,<br /><span class="squig" style="color:var(--accent);">our commitment.</span>
-        </h2>
-        <p class="rv" style="color:var(--mfg); line-height:1.8; font-size:1.02rem; margin-bottom:32px; transition-delay:0.14s;">
-          At Modus Care, we believe every person deserves to live a fulfilling life on their own terms. Our dedicated team works alongside you — understanding your goals, your needs, and your dreams — to provide support that truly makes a difference.
-        </p>
+      <!-- RIGHT: copy (wrapped for desktop, display:contents on mobile) -->
+      <div class="about-copy-wrap">
 
-        <div class="rv" style="display:flex; flex-direction:column; gap:18px; margin-bottom:36px; transition-delay:0.21s;">
-          <div class="check-row">
-            <div class="check-icon">✓</div>
-            <div>
-              <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem; color:var(--fg);">Person-Centred Approach</div>
-              <div style="color:var(--mfg); font-size:0.9rem;">Your goals guide everything. We tailor support to your unique needs and aspirations.</div>
+        <!-- TOP: label + heading -->
+        <div class="about-copy about-copy-top">
+          <div class="section-label rv" style="margin-bottom:20px;">Our Promise</div>
+          <h2 class="rv" style="font-weight:800; font-size:clamp(1.8rem,3vw,2.6rem); color:var(--fg); margin-bottom:18px; transition-delay:0.07s;">
+            Your journey,<br /><span class="squig" style="color:var(--accent);">our commitment.</span>
+          </h2>
+        </div>
+
+        <!-- BOTTOM: body + checklist + button -->
+        <div class="about-copy about-copy-bottom">
+          <p class="rv" style="color:var(--mfg); line-height:1.8; font-size:1.02rem; margin-bottom:32px; transition-delay:0.14s;">
+            At Modus Care, we believe every person deserves to live a fulfilling life on their own terms. Our dedicated team works alongside you, understanding your goals, your needs, and your dreams, to provide support that truly makes a difference.
+          </p>
+
+          <div class="rv" style="display:flex; flex-direction:column; gap:18px; margin-bottom:36px; transition-delay:0.21s;">
+            <div class="check-row">
+              <div class="check-icon">✓</div>
+              <div>
+                <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem; color:var(--fg);">Person-Centred Approach</div>
+                <div style="color:var(--mfg); font-size:0.9rem;">Your goals guide everything. We tailor support to your unique needs and aspirations.</div>
+              </div>
+            </div>
+            <div class="check-row">
+              <div class="check-icon" style="background:var(--accent);">✓</div>
+              <div>
+                <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem; color:var(--fg);">Experienced & Caring Team</div>
+                <div style="color:var(--mfg); font-size:0.9rem;">Support workers who are trained, vetted, and genuinely passionate about care.</div>
+              </div>
+            </div>
+            <div class="check-row">
+              <div class="check-icon" style="background:var(--pink);">✓</div>
+              <div>
+                <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem; color:var(--fg);">Flexible & Responsive</div>
+                <div style="color:var(--mfg); font-size:0.9rem;">Life changes, and so do we. We adapt to meet your evolving needs at every stage.</div>
+              </div>
             </div>
           </div>
-          <div class="check-row">
-            <div class="check-icon" style="background:var(--accent);">✓</div>
-            <div>
-              <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem; color:var(--fg);">Experienced & Caring Team</div>
-              <div style="color:var(--mfg); font-size:0.9rem;">Support workers who are trained, vetted, and genuinely passionate about care.</div>
-            </div>
-          </div>
-          <div class="check-row">
-            <div class="check-icon" style="background:var(--pink);">✓</div>
-            <div>
-              <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem; color:var(--fg);">Flexible & Responsive</div>
-              <div style="color:var(--mfg); font-size:0.9rem;">Life changes — and so do we. We adapt to meet your evolving needs at every stage.</div>
-            </div>
+
+          <div class="rv about-btn" style="transition-delay:0.28s;">
+            <a href="#contact" class="btn-candy">Learn More About Us <span class="arr">→</span></a>
           </div>
         </div>
 
-        <div class="rv about-btn" style="transition-delay:0.28s;">
-          <a href="#contact" class="btn-candy">Learn More About Us <span class="arr">→</span></a>
-        </div>
       </div>
     </div>
   </section>
@@ -734,7 +753,7 @@
           Disability <span class="squig" style="color:var(--pink);">Supports</span> and Services
         </h2>
         <p class="rv" style="color:var(--mfg); max-width:520px; margin:0 auto; font-size:1rem; line-height:1.75; transition-delay:0.14s;">
-          From daily living assistance to specialist support — all designed around your NDIS plan and personal goals.
+          From daily living assistance to specialist support, all designed around your NDIS plan and personal goals.
         </p>
       </div>
 
@@ -749,7 +768,7 @@
             <div class="svc-icon ico-hover" style="background:var(--pink);">🏠</div>
             <h3 style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--fg); margin-bottom:10px;">Supported Independent Living</h3>
             <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-bottom:18px;">Assistance with daily tasks in a shared or individual home setting, helping you live as independently as possible.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:var(--pink); display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
+            <a href="#" data-modal="sil" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:var(--pink); display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
           </div>
 
           <!-- Support Coord -->
@@ -757,7 +776,7 @@
             <div class="svc-icon ico-hover" style="background:var(--amber);">🤝</div>
             <h3 style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--fg); margin-bottom:10px;">Support Coordination</h3>
             <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-bottom:18px;">Expert guidance to help you understand and implement your NDIS plan, connecting you with the right providers.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:#996600; display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
+            <a href="#" data-modal="coord" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:#996600; display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
           </div>
 
           <!-- Community -->
@@ -765,15 +784,15 @@
             <div class="svc-icon ico-hover" style="background:var(--accent);">🌟</div>
             <h3 style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--fg); margin-bottom:10px;">Community Participation</h3>
             <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-bottom:18px;">Support to engage with your community, build social connections, and participate in activities you love.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:var(--accent); display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
+            <a href="#" data-modal="community" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:var(--accent); display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
           </div>
 
           <!-- Daily Living -->
           <div class="card sh-em rv" style="padding:64px 24px 28px; transition-delay:0.24s;">
             <div class="svc-icon ico-hover" style="background:var(--emerald);">🧠</div>
             <h3 style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--fg); margin-bottom:10px;">Daily Living & Life Skills</h3>
-            <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-bottom:18px;">Build essential life skills and confidence to manage everyday tasks — from cooking to personal care and budgeting.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:#059669; display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
+            <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-bottom:18px;">Build essential life skills and confidence to manage everyday tasks, from cooking to personal care and budgeting.</p>
+            <a href="#" data-modal="daily" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:#059669; display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
           </div>
 
           <!-- Transport -->
@@ -781,7 +800,7 @@
             <div class="svc-icon ico-hover" style="background:var(--pink);">🚗</div>
             <h3 style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--fg); margin-bottom:10px;">Transport Assistance</h3>
             <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-bottom:18px;">Reliable transport support to help you get to appointments, activities, and anywhere else life takes you.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:var(--pink); display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
+            <a href="#" data-modal="transport" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:var(--pink); display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
           </div>
 
           <!-- Allied Health -->
@@ -789,7 +808,7 @@
             <div class="svc-icon ico-hover" style="background:var(--amber);">🏋️</div>
             <h3 style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--fg); margin-bottom:10px;">Therapy & Allied Health</h3>
             <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-bottom:18px;">Access to occupational therapy, physiotherapy, speech pathology, and other allied health professionals.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:#996600; display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
+            <a href="#" data-modal="allied" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:#996600; display:inline-flex; align-items:center; gap:5px;">Learn More →</a>
           </div>
         </div>
       </div>
@@ -819,39 +838,35 @@
           </div>
           <div style="padding:24px;">
             <p style="color:var(--mfg); font-size:0.92rem; line-height:1.7; margin-bottom:20px;">Delivering disability support across the Melbourne metro area and regional Victoria.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.88rem; color:var(--accent); display:inline-flex; align-items:center; gap:6px;">
+            <a href="#services" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.88rem; color:var(--accent); display:inline-flex; align-items:center; gap:6px;">
               Explore services <span>→</span>
             </a>
           </div>
         </div>
 
         <!-- NSW -->
-        <div class="card sh-pk rv" style="transition-delay:0.1s;">
-          <div style="background:var(--pink); border-radius:12px 12px 0 0; padding:28px 24px; border-bottom:2px solid var(--fg);">
-            <div style="font-size:2rem; margin-bottom:8px;">🌉</div>
-            <h3 style="font-family:'Outfit',sans-serif; font-weight:800; color:white; font-size:1.3rem; margin-bottom:4px;">New South Wales</h3>
-            <p style="color:rgba(255,255,255,0.85); font-size:0.85rem;">Sydney & surrounds</p>
+        <div class="card rv" style="transition-delay:0.1s; border-style:dashed; opacity:0.75;">
+          <div style="background:var(--muted); border-radius:12px 12px 0 0; padding:28px 24px; border-bottom:2px dashed var(--border);">
+            <div style="font-size:2rem; margin-bottom:8px;">🗺️</div>
+            <h3 style="font-family:'Outfit',sans-serif; font-weight:800; color:var(--fg); font-size:1.3rem; margin-bottom:4px;">New South Wales</h3>
+            <p style="color:var(--mfg); font-size:0.85rem;">Sydney & surrounds</p>
           </div>
           <div style="padding:24px;">
-            <p style="color:var(--mfg); font-size:0.92rem; line-height:1.7; margin-bottom:20px;">Expanding our presence in New South Wales with personalised disability support services.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.88rem; color:var(--pink); display:inline-flex; align-items:center; gap:6px;">
-              Explore services <span>→</span>
-            </a>
+            <span style="display:inline-flex; align-items:center; gap:8px; background:var(--amber); border:2px solid var(--fg); border-radius:9999px; padding:6px 16px; font-family:'Outfit',sans-serif; font-weight:700; font-size:0.82rem; color:var(--fg);">⏳ Coming Soon</span>
+            <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-top:16px;">We're expanding to New South Wales. Stay tuned for updates.</p>
           </div>
         </div>
 
         <!-- QLD -->
-        <div class="card sh-am rv" style="transition-delay:0.2s;">
-          <div style="background:var(--amber); border-radius:12px 12px 0 0; padding:28px 24px; border-bottom:2px solid var(--fg);">
-            <div style="font-size:2rem; margin-bottom:8px;">☀️</div>
+        <div class="card rv" style="transition-delay:0.2s; border-style:dashed; opacity:0.75;">
+          <div style="background:var(--muted); border-radius:12px 12px 0 0; padding:28px 24px; border-bottom:2px dashed var(--border);">
+            <div style="font-size:2rem; margin-bottom:8px;">🗺️</div>
             <h3 style="font-family:'Outfit',sans-serif; font-weight:800; color:var(--fg); font-size:1.3rem; margin-bottom:4px;">Queensland</h3>
-            <p style="color:rgba(30,41,59,0.65); font-size:0.85rem;">Brisbane & surrounds</p>
+            <p style="color:var(--mfg); font-size:0.85rem;">Brisbane & surrounds</p>
           </div>
           <div style="padding:24px;">
-            <p style="color:var(--mfg); font-size:0.92rem; line-height:1.7; margin-bottom:20px;">Supporting participants across Queensland with a full range of disability support services.</p>
-            <a href="#" style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.88rem; color:#996600; display:inline-flex; align-items:center; gap:6px;">
-              Explore services <span>→</span>
-            </a>
+            <span style="display:inline-flex; align-items:center; gap:8px; background:var(--amber); border:2px solid var(--fg); border-radius:9999px; padding:6px 16px; font-family:'Outfit',sans-serif; font-weight:700; font-size:0.82rem; color:var(--fg);">⏳ Coming Soon</span>
+            <p style="color:var(--mfg); font-size:0.88rem; line-height:1.7; margin-top:16px;">We're expanding to Queensland. Stay tuned for updates.</p>
           </div>
         </div>
       </div>
@@ -872,25 +887,21 @@
             Why choose<br />Modus Care?
           </h2>
           <p style="color:var(--mfg); line-height:1.8; margin-bottom:36px; font-size:1rem;">
-            We go beyond ticking boxes. Our team is driven by genuine passion to make a difference in the lives of people with disabilities — every single day.
+            We go beyond ticking boxes. Our team is driven by genuine passion to make a difference in the lives of people with disabilities, every single day.
           </p>
 
-          <!-- Image with spinning star decor -->
-          <div style="position:relative; display:inline-block;">
-            <img src="brand_assets\people_with_backgrounds\grey background.jpg"
-              alt="Modus Care team"
-              style="width:100%; border-radius:var(--r-lg); border:2px solid var(--fg); box-shadow:8px 8px 0 var(--fg);" />
-            <!-- Spinning star -->
-            <div class="spin-slow" style="position:absolute; top:-20px; right:-20px; width:64px; height:64px;">
-              <svg viewBox="0 0 64 64" width="64" height="64">
-                <polygon points="32,4 38,24 60,24 43,38 50,58 32,45 14,58 21,38 4,24 26,24" fill="var(--accent)" stroke="var(--fg)" stroke-width="2"/>
-                <text x="32" y="36" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="9" fill="white">TOP</text>
-              </svg>
+          <!-- Image — same format as About section -->
+          <div style="position:relative;">
+            <div class="dot-bg" style="position:absolute; inset:-20px; border-radius:var(--r-lg); border:2px solid var(--border); z-index:0;"></div>
+            <div style="position:absolute; bottom:-30px; right:-30px; width:200px; height:200px; border-radius:50%; background:var(--pink); border:2px solid var(--fg); opacity:0.15; z-index:0;"></div>
+            <div style="position:relative; z-index:1;">
+              <img src="brand_assets/people_with_backgrounds/grey background.jpg"
+                alt="Modus Care team"
+                style="width:100%; border-radius:24px 24px 24px 0; border:2px solid var(--fg); box-shadow:8px 8px 0 var(--fg);" />
             </div>
-            <!-- Floating % card -->
-            <div class="fa" style="position:absolute; bottom:-20px; left:-20px; background:var(--accent); border:2px solid var(--fg); border-radius:var(--r-md); padding:14px 18px; box-shadow:4px 4px 0 var(--fg);">
-              <div style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.6rem; color:white; line-height:1;">98%</div>
-              <div style="font-family:'Outfit',sans-serif; font-weight:600; font-size:0.72rem; color:rgba(255,255,255,0.8);">Satisfaction Rate</div>
+            <div class="float-card-hide" style="position:absolute; bottom:-24px; left:-24px; background:var(--accent); border:2px solid var(--fg); border-radius:var(--r-md); padding:16px 22px; box-shadow:4px 4px 0 var(--fg); z-index:2;">
+              <div style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.8rem; color:white; line-height:1;">98%</div>
+              <div style="font-family:'Outfit',sans-serif; font-weight:600; font-size:0.78rem; color:rgba(255,255,255,0.8); margin-top:2px;">Satisfaction Rate</div>
             </div>
           </div>
         </div>
@@ -961,7 +972,7 @@
       </div>
       <div class="approved-badges rv" style="display:flex; gap:16px; flex-shrink:0; transition-delay:0.1s;">
         <div style="background:rgba(255,255,255,0.12); border:2px solid rgba(255,255,255,0.3); border-radius:var(--r-lg); padding:28px 32px; text-align:center; backdrop-filter:blur(8px);">
-          <img src="brand_assets/Modus Care Logo.png" alt="Modus Care" style="height:48px; width:auto; margin:0 auto 12px; filter:brightness(0) invert(1);" />
+          <img src="brand_assets/Modus Care Logo.png" alt="Modus Care" style="height:48px; width:auto; max-width:160px; margin:0 auto 12px; filter:brightness(0) invert(1); object-fit:contain;" />
           <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.85rem; color:white;">Disability Support</div>
           <div style="font-size:0.75rem; color:rgba(255,255,255,0.65);">moduscare.com.au</div>
         </div>
@@ -975,14 +986,15 @@
   </section>
 
   <!-- ═════════════════════════════════════════
-       COMMUNITY GALLERY
+       COMMUNITY GALLERY — hidden until photos ready, uncomment to restore
   ═════════════════════════════════════════ -->
+  <!--
   <section style="padding:96px 0; background:var(--bg);">
     <div class="wrap">
       <div style="text-align:center; margin-bottom:56px;">
         <div class="section-label rv" style="justify-content:center; margin-bottom:18px;">Our Community</div>
         <h2 class="rv" style="font-weight:800; font-size:clamp(1.8rem,3vw,2.6rem); color:var(--fg); transition-delay:0.07s;">
-          Our <span class="squig" style="color:var(--emerald);">500+</span> community
+          Our <span class="squig" style="color:var(--emerald);">growing</span> community
         </h2>
       </div>
 
@@ -1008,6 +1020,7 @@
       </div>
     </div>
   </section>
+  -->
 
   <!-- ═════════════════════════════════════════
        CTA
@@ -1073,9 +1086,9 @@
           </p>
           <!-- Social buttons -->
           <div style="display:flex; gap:10px;">
-            <a href="#" style="width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; color:#94A3B8; font-size:0.8rem; font-weight:700; font-family:'Outfit',sans-serif; transition:background 0.2s, color 0.2s;" onmouseover="this.style.background='#F472B6'; this.style.color='white';" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.color='#94A3B8';">f</a>
-            <a href="#" style="width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; color:#94A3B8; font-size:0.75rem; font-weight:700; font-family:'Outfit',sans-serif; transition:background 0.2s, color 0.2s;" onmouseover="this.style.background='#8B5CF6'; this.style.color='white';" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.color='#94A3B8';">in</a>
-            <a href="https://www.instagram.com/modus.care" target="_blank" rel="noopener" style="width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; color:#94A3B8; font-size:0.75rem; font-weight:700; font-family:'Outfit',sans-serif; transition:background 0.2s, color 0.2s;" onmouseover="this.style.background='#FBBF24'; this.style.color='#1E293B';" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.color='#94A3B8';">ig</a>
+            <a href="https://www.instagram.com/modus.care" target="_blank" rel="noopener" style="width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; color:#94A3B8; transition:background 0.2s, color 0.2s;" onmouseover="this.style.background='#E1306C'; this.style.color='white';" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.color='#94A3B8';">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
           </div>
         </div>
 
@@ -1083,12 +1096,12 @@
         <div>
           <h4 style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.78rem; color:white; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:18px;">Our Services</h4>
           <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;">
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Supported Independent Living</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Support Coordination</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Community Participation</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Daily Living & Life Skills</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Transport Assistance</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Therapy & Allied Health</a></li>
+            <li><a href="#" data-modal="sil" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Supported Independent Living</a></li>
+            <li><a href="#" data-modal="coord" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Support Coordination</a></li>
+            <li><a href="#" data-modal="community" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Community Participation</a></li>
+            <li><a href="#" data-modal="daily" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Daily Living & Life Skills</a></li>
+            <li><a href="#" data-modal="transport" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Transport Assistance</a></li>
+            <li><a href="#" data-modal="allied" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#F472B6'" onmouseout="this.style.color='#94A3B8'">Therapy & Allied Health</a></li>
           </ul>
         </div>
 
@@ -1096,12 +1109,11 @@
         <div>
           <h4 style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.78rem; color:white; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:18px;">Quick Links</h4>
           <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;">
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">About Us</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Locations</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Resources</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Blog & News</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Careers</a></li>
-            <li><a href="#" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Contact Us</a></li>
+            <li><a href="#about" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">About</a></li>
+            <li><a href="#services" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Services</a></li>
+            <li><a href="#why" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Why Us</a></li>
+            <li><a href="#locations" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Locations</a></li>
+            <li><a href="#contact" style="color:#94A3B8; font-size:0.88rem; transition:color 0.2s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#94A3B8'">Contact</a></li>
           </ul>
         </div>
 
@@ -1122,7 +1134,7 @@
             </li>
             <li style="display:flex; gap:10px; align-items:flex-start;">
               <span style="font-size:1rem; margin-top:1px;">📍</span>
-              <div style="color:#64748B; font-size:0.88rem; line-height:1.7;">Melbourne VIC<br />Sydney NSW<br />Brisbane QLD</div>
+              <div style="color:#64748B; font-size:0.88rem; line-height:1.7;">Melbourne VIC</div>
             </li>
           </ul>
         </div>
@@ -1130,15 +1142,24 @@
 
       <!-- Bottom bar -->
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08);">
-        <p style="color:#475569; font-size:0.82rem;">© 2025 Modus Care. All rights reserved. Disability Support Services.</p>
+        <p style="color:#475569; font-size:0.82rem;">© 2026 Modus Care. All rights reserved. Disability Support Services.</p>
         <div style="display:flex; gap:20px; flex-wrap:wrap;">
-          <a href="#" style="color:#475569; font-size:0.82rem; transition:color 0.2s;" onmouseover="this.style.color='#94A3B8'" onmouseout="this.style.color='#475569'">Privacy Policy</a>
-          <a href="#" style="color:#475569; font-size:0.82rem; transition:color 0.2s;" onmouseover="this.style.color='#94A3B8'" onmouseout="this.style.color='#475569'">Terms of Service</a>
-          <a href="#" style="color:#475569; font-size:0.82rem; transition:color 0.2s;" onmouseover="this.style.color='#94A3B8'" onmouseout="this.style.color='#475569'">Accessibility</a>
+          <a href="#" data-modal="privacy" style="color:#475569; font-size:0.82rem; transition:color 0.2s;" onmouseover="this.style.color='#94A3B8'" onmouseout="this.style.color='#475569'">Privacy Policy</a>
+          <a href="#" data-modal="terms" style="color:#475569; font-size:0.82rem; transition:color 0.2s;" onmouseover="this.style.color='#94A3B8'" onmouseout="this.style.color='#475569'">Terms of Service</a>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- ═════════════════════════════════════════
+       SERVICE MODALS
+  ═════════════════════════════════════════ -->
+  <div id="modal-overlay" style="display:none; opacity:0; position:fixed; inset:0; background:rgba(30,41,59,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; padding:24px; transition:opacity 0.22s ease;">
+    <div id="modal-box" style="background:var(--bg); border:2px solid var(--fg); border-radius:24px; box-shadow:8px 8px 0 var(--fg); max-width:560px; width:100%; max-height:85vh; overflow-y:auto; position:relative; transform:scale(0.95); opacity:0; transition:transform 0.22s cubic-bezier(0.34,1.56,0.64,1), opacity 0.22s ease;">
+      <button id="modal-close" style="position:sticky; top:16px; float:right; margin:16px 16px 0 0; width:36px; height:36px; border-radius:50%; border:2px solid var(--fg); background:white; cursor:pointer; font-size:1.1rem; line-height:1; display:flex; align-items:center; justify-content:center; box-shadow:3px 3px 0 var(--fg); transition:transform 0.15s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">✕</button>
+      <div id="modal-content" style="padding:36px 36px 40px; clear:both;"></div>
+    </div>
+  </div>
 
   <!-- ═════════════════════════════════════════
        JAVASCRIPT
@@ -1169,6 +1190,107 @@
         a.addEventListener('click', function(){
           document.getElementById('mobile-nav').classList.remove('open');
         });
+      });
+    })();
+
+    // ── Service modals ──
+    (function(){
+      var overlay = document.getElementById('modal-overlay');
+      var modalBox = document.getElementById('modal-box');
+      var modalContent = document.getElementById('modal-content');
+
+      var modals = {
+        sil: {
+          icon: '🏠',
+          color: '#F472B6',
+          title: 'Supported Independent Living',
+          body: '<p>Supported Independent Living (SIL) provides assistance with daily tasks in a shared or individual home setting, helping you live as independently as possible.</p><p>Our support workers are matched to your needs and preferences, providing help with personal care, household tasks, meal preparation, and building routines that give you confidence and autonomy.</p><ul><li>Assistance with personal care and hygiene</li><li>Meal planning and preparation</li><li>Household tasks and home maintenance</li><li>Building independence and daily routines</li><li>24/7 support available where needed</li></ul>'
+        },
+        coord: {
+          icon: '🤝',
+          color: '#FBBF24',
+          title: 'Support Coordination',
+          body: '<p>Our Support Coordination service helps you get the most out of your support plan by connecting you with the right providers and services.</p><p>We work closely with you to understand your goals, navigate your options, and build a support network that genuinely works for your life.</p><ul><li>Plan implementation and management</li><li>Provider sourcing and coordination</li><li>Crisis support and problem solving</li><li>Regular check-ins and plan reviews</li><li>Advocacy and representation</li></ul>'
+        },
+        community: {
+          icon: '🌟',
+          color: '#8B5CF6',
+          title: 'Community Participation',
+          body: '<p>We support you to engage meaningfully with your community, build lasting social connections, and take part in activities that bring you joy and purpose.</p><p>Whether it\'s joining a local club, attending events, or simply getting out and about, our team is here to support you every step of the way.</p><ul><li>Social and recreational activities</li><li>Volunteering and skill-building programs</li><li>Community events and outings</li><li>Building friendships and social networks</li><li>Supported travel and exploration</li></ul>'
+        },
+        daily: {
+          icon: '🧠',
+          color: '#34D399',
+          title: 'Daily Living & Life Skills',
+          body: '<p>Building confidence in everyday tasks is key to living independently. We help you develop practical skills at your own pace, in your own way.</p><p>From cooking and budgeting to personal care, our team works alongside you to build the skills and habits that make daily life smoother and more fulfilling.</p><ul><li>Cooking and nutrition</li><li>Personal care and hygiene</li><li>Budgeting and money management</li><li>Shopping and errands</li><li>Time management and planning</li></ul>'
+        },
+        transport: {
+          icon: '🚗',
+          color: '#F472B6',
+          title: 'Transport Assistance',
+          body: '<p>Getting where you need to go, safely and reliably. Our transport support ensures you can attend appointments, social activities, work, and anywhere else life takes you.</p><p>We provide flexible transport solutions tailored to your schedule and needs, giving you the freedom to participate fully in your community.</p><ul><li>Medical and allied health appointments</li><li>Community and social activities</li><li>Work or study commitments</li><li>Shopping and errands</li><li>Flexible scheduling to suit your routine</li></ul>'
+        },
+        allied: {
+          icon: '🏋️',
+          color: '#FBBF24',
+          title: 'Therapy & Allied Health',
+          body: '<p>Access to a range of allied health professionals who work collaboratively to support your health, wellbeing, and independence.</p><p>We connect you with qualified therapists who take a person-centred approach, ensuring your treatment plan aligns with your goals and your lifestyle.</p><ul><li>Occupational therapy</li><li>Physiotherapy</li><li>Speech pathology</li><li>Behaviour support</li><li>Psychology and mental health support</li></ul>'
+        },
+        terms: {
+          icon: '📋',
+          color: '#1E293B',
+          title: 'Terms of Service',
+          body: '<p style="color:var(--mfg); font-size:0.82rem;">Last updated: April 2026. These Terms of Service govern your use of Modus Care\'s website and services. By accessing our website or engaging our services, you agree to be bound by these Terms.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">1. About Us</h3><p>Modus Care (ABN 15 696 570 733) is a disability support services provider operating in Victoria, Australia. We provide support services to individuals, including but not limited to those funded under the National Disability Insurance Scheme (NDIS). Our registered address is 16 Mombassa Drive, Wollert, VIC 3750.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">2. Acceptance of Terms</h3><p>By accessing this website, requesting a service quote, entering into a Service Agreement, or receiving services from Modus Care, you unconditionally accept these Terms of Service in full. If you do not agree to these Terms, you must immediately cease using our website and services. These Terms apply in addition to any individual Service Agreement entered into between you and Modus Care.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">3. Services</h3><p>Modus Care provides disability support services as described in each individual Service Agreement. We reserve the absolute right to:</p><ul><li>Modify, suspend, or discontinue any service at any time with reasonable notice</li><li>Decline to provide services to any person at our sole discretion</li><li>Subcontract or engage third-party providers to deliver services where appropriate</li><li>Amend the scope of services delivered if safety, staffing, or operational circumstances require it</li></ul><p style="margin-top:12px;">Modus Care does not guarantee the continuous availability of any specific support worker. Worker allocation is subject to availability, suitability, and operational requirements.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">4. Eligibility</h3><p>Our services are available to individuals residing in Victoria, Australia. By engaging our services you warrant that all information provided to us is accurate, current, and complete, and that you have the legal authority to enter into a Service Agreement (or are doing so on behalf of a person for whom you have lawful authority to act).</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">5. Fees and Payment</h3><p>Fees for services are as set out in your individual Service Agreement and are subject to change in accordance with NDIS Price Guide updates or by written notice of no less than 14 days. Where services are funded through the NDIS, Modus Care will claim payment in accordance with your approved plan and the NDIS Pricing Arrangements and Price Limits. You are responsible for any gap fees, non-NDIS-funded supports, or charges outside your approved funding.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">6. Cancellation Policy</h3><p>Cancellations must be made with a minimum of <strong>48 hours notice</strong> prior to the scheduled support. Cancellations made with less than 48 hours notice, or failure to be present for a scheduled service without notice, may be charged at up to 100% of the agreed service rate, consistent with NDIS cancellation rules. Modus Care reserves the right to suspend services where repeated short-notice cancellations occur.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">7. Limitation of Liability</h3><p>To the maximum extent permitted by applicable law, including the Australian Consumer Law (Schedule 2 of the Competition and Consumer Act 2010 (Cth)), Modus Care\'s total liability to you for any loss or damage arising from or in connection with the provision of services (whether in contract, tort, negligence, or otherwise) is limited to the total fees paid by you to Modus Care in the three (3) months immediately preceding the event giving rise to the claim.</p><p style="margin-top:10px;">Modus Care expressly excludes liability for:</p><ul><li>Any indirect, consequential, special, or punitive loss or damage</li><li>Loss of income, profit, opportunity, data, or goodwill</li><li>Any act or omission of a third-party service provider engaged on your behalf</li><li>Any outcome resulting from inaccurate or incomplete information provided by you or your representative</li><li>Any loss arising from circumstances beyond our reasonable control (see Force Majeure)</li></ul><p style="margin-top:10px;">Nothing in these Terms excludes, restricts, or modifies any right or remedy, or any guarantee, warranty, or other term or condition implied or imposed by the Australian Consumer Law that cannot lawfully be excluded or limited.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">8. Indemnification</h3><p>You agree to indemnify, defend, and hold harmless Modus Care, its directors, employees, contractors, and agents from and against any claims, liabilities, damages, losses, costs, and expenses (including reasonable legal fees) arising out of or in connection with: (a) your breach of these Terms; (b) your violation of any applicable law or regulation; (c) any inaccurate or misleading information you have provided to us; or (d) any wilful, negligent, or unlawful act or omission by you or any person under your care or authority.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">9. Participant Obligations</h3><p>You agree to: provide a safe environment for Modus Care staff and contractors; treat all Modus Care representatives with dignity and respect; provide accurate, complete, and timely information necessary for service delivery; notify Modus Care of any changes to your needs, funding, or circumstances; and comply with all reasonable directions from Modus Care relating to the safety and conduct of service delivery.</p><p style="margin-top:10px;">Modus Care may immediately suspend or terminate services if any participant, family member, or representative engages in behaviour that threatens the safety, health, or wellbeing of our staff or contractors.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">10. Termination</h3><p>Either party may terminate a Service Agreement in accordance with the notice period specified therein. Modus Care reserves the right to terminate services immediately and without notice where: a participant or associated person poses a risk to the safety of our staff; there is a serious breach of these Terms or the Service Agreement; or continued service delivery is no longer lawfully permissible. Termination does not affect any accrued rights or liabilities of either party.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">11. Intellectual Property</h3><p>All content on this website, including but not limited to text, graphics, logos, images, and software, is the property of Modus Care or its licensors and is protected under Australian copyright law. You must not reproduce, distribute, modify, or create derivative works from any content without prior written consent from Modus Care.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">12. Privacy</h3><p>Modus Care collects and handles personal information in accordance with our Privacy Policy and the Privacy Act 1988 (Cth). By engaging our services, you consent to the collection, use, and disclosure of your personal information as described in our Privacy Policy.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">13. Force Majeure</h3><p>Modus Care will not be liable for any failure or delay in performing its obligations where such failure or delay results from any cause beyond our reasonable control, including but not limited to acts of God, pandemic, epidemic, government restrictions, natural disaster, industrial action, or failure of third-party systems or infrastructure. We will endeavour to resume services as soon as reasonably practicable.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">14. Dispute Resolution</h3><p>In the event of a dispute, you agree to first contact Modus Care in writing at <a href="mailto:info@moduscare.com.au" style="color:var(--accent); text-decoration:underline;">info@moduscare.com.au</a> and allow us 14 days to respond and attempt to resolve the matter. If the dispute remains unresolved, both parties agree to engage in good-faith mediation before commencing any legal proceedings. If mediation is unsuccessful, the parties may refer the matter to the Victorian Civil and Administrative Tribunal (VCAT) or a court of competent jurisdiction in Victoria.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">15. Governing Law</h3><p>These Terms are governed by and construed in accordance with the laws of the State of Victoria, Australia. You irrevocably submit to the exclusive jurisdiction of the courts of Victoria and the Federal Court of Australia.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">16. Amendments</h3><p>Modus Care reserves the right to amend these Terms at any time. Updated Terms will be published on our website with the revised date. Your continued use of our website or services after any amendment constitutes your acceptance of the updated Terms.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">17. Contact</h3><p><strong style="color:var(--fg);">16 Mombassa Drive, Wollert, VIC 3750</strong><br/><a href="mailto:info@moduscare.com.au" style="color:var(--accent); text-decoration:underline;">info@moduscare.com.au</a><br/><strong style="color:var(--fg);">0450 995 102</strong></p>'
+        },
+        privacy: {
+          icon: '🔒',
+          color: '#8B5CF6',
+          title: 'Privacy Policy',
+          body: '<p>Modus Care is committed to providing quality services to you and this policy outlines our ongoing obligations to you in respect of how we manage your Personal Information.</p><p>We have adopted the Australian Privacy Principles (APPs) contained in the Privacy Act 1988 (Cth) (the Privacy Act). The APPs govern the way in which we collect, use, disclose, store, secure and dispose of your Personal Information.</p><p>A copy of the Australian Privacy Principles may be obtained from the website of The Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au/" target="_blank" style="color:var(--accent); text-decoration:underline;">www.oaic.gov.au</a>.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">What is Personal Information and why do we collect it?</h3><p>Personal Information is information or an opinion that identifies an individual. Examples of Personal Information we collect include names, addresses, email addresses, and phone numbers.</p><p>This Personal Information is obtained in many ways including by telephone, by email, and via our website www.moduscare.com.au, and from third parties. We don\'t guarantee website links or policy of authorised third parties.</p><p>We collect your Personal Information for the primary purpose of providing our services to you, providing information to our clients and marketing. We may also use your Personal Information for secondary purposes closely related to the primary purpose, in circumstances where you would reasonably expect such use or disclosure. You may unsubscribe from our mailing/marketing lists at any time by contacting us in writing.</p><p>When we collect Personal Information we will, where appropriate and where possible, explain to you why we are collecting the information and how we plan to use it.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">Sensitive Information</h3><p>Sensitive information is defined in the Privacy Act to include information or opinion about such things as an individual\'s racial or ethnic origin, political opinions, membership of a political association, religious or philosophical beliefs, membership of a trade union or other professional body, criminal record or health information.</p><p>Sensitive information will be used by us only:</p><ul><li>For the primary purpose for which it was obtained</li><li>For a secondary purpose that is directly related to the primary purpose</li><li>With your consent; or where required or authorised by law</li></ul><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">Third Parties</h3><p>Where reasonable and practicable to do so, we will collect your Personal Information only from you. However, in some circumstances we may be provided with information by third parties. In such a case we will take reasonable steps to ensure that you are made aware of the information provided to us by the third party.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">Disclosure of Personal Information</h3><p>Your Personal Information may be disclosed in a number of circumstances including the following:</p><ul><li>Third parties where you consent to the use or disclosure</li><li>Where required or authorised by law</li></ul><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">Security of Personal Information</h3><p>Your Personal Information is stored in a manner that reasonably protects it from misuse and loss and from unauthorised access, modification or disclosure.</p><p>When your Personal Information is no longer needed for the purpose for which it was obtained, we will take reasonable steps to destroy or permanently de-identify your Personal Information. However, most of the Personal Information is or will be stored in client files which will be kept by us for a minimum of 7 years.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">Access to your Personal Information</h3><p>You may access the Personal Information we hold about you and to update and/or correct it, subject to certain exceptions. If you wish to access your Personal Information, please contact us in writing.</p><p>Modus Care will not charge any fee for your access request, but may charge an administrative fee for providing a copy of your Personal Information.</p><p>In order to protect your Personal Information we may require identification from you before releasing the requested information.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">Maintaining the Quality of your Personal Information</h3><p>It is important to us that your Personal Information is up to date. We will take reasonable steps to make sure that your Personal Information is accurate, complete and up-to-date. If you find that the information we have is not up to date or is inaccurate, please advise us as soon as practicable so we can update our records and ensure we can continue to provide quality services to you.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">Policy Updates</h3><p>This Policy may change from time to time and is available on our website.</p><h3 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.05rem; color:var(--fg); margin:24px 0 10px;">Privacy Policy Complaints and Enquiries</h3><p>If you have any queries or complaints about our Privacy Policy please contact us at:</p><p style="margin-top:12px;"><strong style="color:var(--fg);">16 Mombassa Drive, Wollert, VIC 3750</strong><br/><a href="mailto:info@moduscare.com.au" style="color:var(--accent); text-decoration:underline;">info@moduscare.com.au</a><br/><strong style="color:var(--fg);">0450 995 102</strong></p>'
+        }
+      };
+
+      function openModal(key) {
+        var m = modals[key];
+        if (!m) return;
+        modalContent.innerHTML =
+          '<div style="font-size:2.8rem; margin-bottom:16px;">' + m.icon + '</div>' +
+          '<h2 style="font-family:\'Outfit\',sans-serif; font-weight:800; font-size:1.6rem; color:var(--fg); margin-bottom:20px; padding-bottom:16px; border-bottom:2px solid var(--border);">' + m.title + '</h2>' +
+          m.body;
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function(){
+          overlay.style.opacity = '1';
+          modalBox.style.transform = 'scale(1)';
+          modalBox.style.opacity = '1';
+        });
+      }
+
+      function closeModal() {
+        overlay.style.opacity = '0';
+        modalBox.style.transform = 'scale(0.95)';
+        modalBox.style.opacity = '0';
+        setTimeout(function(){
+          overlay.style.display = 'none';
+          document.body.style.overflow = '';
+        }, 220);
+      }
+
+      document.querySelectorAll('[data-modal]').forEach(function(el){
+        el.addEventListener('click', function(e){
+          e.preventDefault();
+          openModal(el.getAttribute('data-modal'));
+        });
+      });
+
+      overlay.addEventListener('click', function(e){
+        if (e.target === overlay) closeModal();
+      });
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') closeModal();
       });
     })();
 
