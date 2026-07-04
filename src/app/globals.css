@@ -478,6 +478,27 @@ input[type="checkbox"] { accent-color: var(--color-teal); width: 16px; height: 1
 }
 .shape--dot { width: 48px; height: 48px; border-radius: 999px; background: var(--color-leaf); }
 
+/* ─── Services spotlight grid ─── */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.svc-card { display: flex; flex-direction: column; align-items: flex-start; }
+.svc-card h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.svc-abbr {
+  font-family: var(--font-display); font-weight: 600; font-size: .72rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--color-ink-soft);
+  margin-bottom: .35rem;
+}
+.svc-spot {
+  grid-column: 1 / -1;
+  background: var(--color-cloud);
+  border-radius: 18px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
 /* ─── Muted text helpers ─── */
 .text-soft { color: var(--color-ink-soft); }
 .band--ink .text-soft, .band--teal .text-soft { color: var(--color-on-dark-soft); }
