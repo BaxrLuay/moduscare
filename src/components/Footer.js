@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import Icon from './Icon'
+import Dots from './Dots'
 
 const MC = {
   phone:   '0450 995 102',
@@ -24,12 +26,18 @@ const QUICK_LINKS = [
   ['/contact#referral','Make a Referral'],
 ]
 
+const SOCIALS = [
+  ['https://instagram.com', 'instagram', 'Modus Care on Instagram'],
+  ['https://facebook.com',  'facebook',  'Modus Care on Facebook'],
+  ['https://linkedin.com',  'linkedin',  'Modus Care on LinkedIn'],
+]
+
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer style={{ background: '#1a1a2e', color: '#fff', borderTop: '3px solid #1a1a2e' }}>
-      <div className="wrap" style={{ paddingTop: '4rem', paddingBottom: '2rem' }}>
+    <footer className="band--ink" style={{ paddingBlock: '4rem 2rem' }}>
+      <div className="wrap">
 
         <div className="grid-4" style={{ marginBottom: '3rem', gap: '2.5rem' }}>
 
@@ -42,16 +50,17 @@ export default function Footer() {
               height={44}
               style={{ height: 44, width: 'auto', objectFit: 'contain', marginBottom: '1rem', filter: 'brightness(0) invert(1)' }}
             />
-            <p style={{ color: '#9ca3af', fontSize: '.9rem', lineHeight: 1.7, marginBottom: '1rem' }}>
+            <p className="text-soft" style={{ fontSize: '.9rem', lineHeight: 1.7, marginBottom: '1rem' }}>
               Person-centred NDIS support services helping participants live their best lives across Victoria.
             </p>
-            <p style={{ color: '#6b7280', fontSize: '.8rem' }}>ABN: {MC.abn}</p>
-            <p style={{ color: '#6b7280', fontSize: '.8rem', marginTop: '.25rem' }}>Registered NDIS Provider</p>
+            <Dots className="footer-dots" />
+            <p className="text-soft" style={{ fontSize: '.8rem', marginTop: '1rem', marginBottom: 0 }}>ABN: {MC.abn}</p>
+            <p className="text-soft" style={{ fontSize: '.8rem', marginTop: '.25rem', marginBottom: 0 }}>Registered NDIS Provider</p>
           </div>
 
           {/* Services */}
           <div>
-            <h4 style={{ fontFamily: 'var(--font-outfit,Outfit,sans-serif)', fontWeight: 700, marginBottom: '1rem', color: '#FFC947' }}>Services</h4>
+            <h4 className="footer-heading">Services</h4>
             {SERVICE_LINKS.map(([href, label]) => (
               <Link key={href} href={href} className="footer-link">{label}</Link>
             ))}
@@ -59,43 +68,55 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 style={{ fontFamily: 'var(--font-outfit,Outfit,sans-serif)', fontWeight: 700, marginBottom: '1rem', color: '#FFC947' }}>Quick Links</h4>
+            <h4 className="footer-heading">Quick links</h4>
             {QUICK_LINKS.map(([href, label]) => (
-              <Link key={href} href={href} className="footer-link footer-link-amber">{label}</Link>
+              <Link key={href} href={href} className="footer-link">{label}</Link>
             ))}
           </div>
 
           {/* Contact */}
           <div>
-            <h4 style={{ fontFamily: 'var(--font-outfit,Outfit,sans-serif)', fontWeight: 700, marginBottom: '1rem', color: '#FFC947' }}>Contact Us</h4>
-            <div style={{ color: '#9ca3af', fontSize: '.875rem', lineHeight: 2.2 }}>
-              <div>📞 <a href={`tel:${MC.phone.replace(/\s/g,'')}`} style={{ color: '#9ca3af' }}>{MC.phone}</a></div>
-              <div>✉️ <a href={`mailto:${MC.email}`} style={{ color: '#9ca3af' }}>{MC.email}</a></div>
-              <div>📍 {MC.address}</div>
+            <h4 className="footer-heading">Contact us</h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '.75rem', fontSize: '.9rem' }}>
+              <a href={`tel:${MC.phone.replace(/\s/g, '')}`} className="footer-link" style={{ display: 'flex', alignItems: 'center', gap: '.6rem', marginBottom: 0 }}>
+                <Icon name="phone" size={16} /> {MC.phone}
+              </a>
+              <a href={`mailto:${MC.email}`} className="footer-link" style={{ display: 'flex', alignItems: 'center', gap: '.6rem', marginBottom: 0 }}>
+                <Icon name="mail" size={16} /> {MC.email}
+              </a>
+              <span className="footer-link" style={{ display: 'flex', alignItems: 'flex-start', gap: '.6rem', marginBottom: 0, cursor: 'default' }}>
+                <Icon name="pin" size={16} /> {MC.address}
+              </span>
             </div>
             <div style={{ display: 'flex', gap: '.75rem', marginTop: '1.25rem' }}>
-              {[['https://instagram.com', '📷', '#FF6B9D'], ['https://facebook.com', '👍', '#7B2FBE'], ['https://linkedin.com', '💼', '#2EC4B6']].map(([href, emoji, color]) => (
+              {SOCIALS.map(([href, icon, label]) => (
                 <a
-                  key={href}
+                  key={icon}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ display:'flex', alignItems:'center', justifyContent:'center', width:36, height:36, borderRadius:'50%', border:`2px solid ${color}`, fontSize:'.9rem', transition:'background .15s' }}
+                  className="footer-social"
+                  aria-label={label}
                 >
-                  {emoji}
+                  <Icon name={icon} size={17} />
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        <div style={{ borderTop: '1px solid #374151', paddingTop: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <p style={{ color: '#6b7280', fontSize: '.8rem' }}>
+        <div style={{
+          borderTop: '1px solid oklch(80% 0.02 190 / .25)',
+          paddingTop: '1.5rem',
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+          flexWrap: 'wrap', gap: '1rem',
+        }}>
+          <p className="text-soft" style={{ fontSize: '.8rem', margin: 0 }}>
             © {year} Modus Care. All rights reserved.
           </p>
           <div style={{ display: 'flex', gap: '1.5rem' }}>
             {['Privacy Policy', 'Terms of Service', 'Accessibility'].map(label => (
-              <span key={label} style={{ color: '#6b7280', fontSize: '.8rem', cursor: 'pointer' }}>{label}</span>
+              <span key={label} className="text-soft" style={{ fontSize: '.8rem' }}>{label}</span>
             ))}
           </div>
         </div>

@@ -12,6 +12,10 @@ export default function Counter({ target, suffix = '', duration = 2000 }) {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !started.current) {
         started.current = true
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setCount(target)
+          return
+        }
         const startTime = Date.now()
         const tick = () => {
           const elapsed  = Date.now() - startTime

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import Icon from './Icon'
 
 const LINKS = [
   { href: '/',         label: 'Home' },
@@ -46,7 +47,7 @@ export default function Nav() {
             link.dropdown ? (
               <div key={link.href} className="nav-dropdown">
                 <Link href={link.href} className={`nav-link${pathname === link.href ? ' active' : ''}`}>
-                  {link.label} ▾
+                  {link.label} <Icon name="chevron" size={13} />
                 </Link>
                 <div className="nav-dropdown-menu">
                   {link.dropdown.map(sub => (
@@ -60,13 +61,21 @@ export default function Nav() {
               </Link>
             )
           )}
-          <Link href="/contact" className="btn-candy nav-cta" style={{ padding: '.625rem 1.25rem', fontSize: '.9rem' }}>
-            Get Started
-          </Link>
         </nav>
+        <a href="tel:0450995102" className="nav-phone">
+          <Icon name="phone" size={15} /> 0450 995 102
+        </a>
+        <Link href="/contact" className="btn btn--sm nav-cta">
+          Get started
+        </Link>
 
         {/* Hamburger */}
-        <button className="nav-hamburger" onClick={() => setOpen(o => !o)} aria-label="Toggle menu">
+        <button
+          className="nav-hamburger"
+          onClick={() => setOpen(o => !o)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
           <span style={{ transform: open ? 'rotate(45deg) translate(5px,6px)' : '' }} />
           <span style={{ opacity: open ? 0 : 1 }} />
           <span style={{ transform: open ? 'rotate(-45deg) translate(5px,-6px)' : '' }} />
@@ -79,8 +88,7 @@ export default function Nav() {
           <div key={link.href}>
             <Link
               href={link.href}
-              className="nav-link"
-              style={{ display: 'block', padding: '.875rem 0', borderBottom: '1px solid #e5e7eb', fontSize: '1.1rem' }}
+              className="mobile-nav-link"
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -89,7 +97,7 @@ export default function Nav() {
               <Link
                 key={sub.href}
                 href={sub.href}
-                style={{ display: 'block', padding: '.625rem 1rem', color: '#7B2FBE', fontSize: '.9rem' }}
+                className="mobile-nav-sub"
                 onClick={() => setOpen(false)}
               >
                 {sub.label}
@@ -97,8 +105,11 @@ export default function Nav() {
             ))}
           </div>
         ))}
-        <div style={{ marginTop: '1.5rem' }}>
-          <Link href="/contact" className="btn-candy" onClick={() => setOpen(false)}>Get Started</Link>
+        <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <Link href="/contact" className="btn" onClick={() => setOpen(false)}>Get started</Link>
+          <a href="tel:0450995102" className="nav-phone" style={{ display: 'inline-flex' }} onClick={() => setOpen(false)}>
+            <Icon name="phone" size={15} /> 0450 995 102
+          </a>
         </div>
       </div>
     </header>

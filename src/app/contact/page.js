@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import Tabs from '@/components/Tabs'
+import Icon from '@/components/Icon'
 import { GeneralEnquiryForm, ReferralForm, SILRequestForm, CallbackForm, FeedbackForm, ComplaintForm } from '@/components/ContactForm'
 
 export const metadata = {
@@ -13,97 +13,103 @@ const MC = {
   address: '16 Mombassa Drive, Wollert VIC 3750',
 }
 
-const QUICK_CARDS = [
-  { icon: '📞', color: '#FF6B9D', title: 'Call Us',       sub: 'Mon–Fri 9am–5pm', value: MC.phone,  href: `tel:${MC.phone.replace(/\s/g,'')}`, cta: 'Call Now' },
-  { icon: '✉️', color: '#7B2FBE', title: 'Email Us',      sub: 'We reply within 24 hrs', value: MC.email, href: `mailto:${MC.email}`, cta: 'Send Email' },
-  { icon: '📍', color: '#2EC4B6', title: 'Visit Us',      sub: 'By appointment only', value: MC.address, href: '#location', cta: 'Get Directions' },
+const CONTACT_METHODS = [
+  { icon: 'phone', title: 'Call us',  sub: 'Mon–Fri 9am–5pm',        value: MC.phone,   href: `tel:${MC.phone.replace(/\s/g, '')}` },
+  { icon: 'mail',  title: 'Email us', sub: 'We reply within 24 hrs', value: MC.email,   href: `mailto:${MC.email}` },
+  { icon: 'pin',   title: 'Visit us', sub: 'By appointment only',    value: MC.address, href: '#location' },
+]
+
+const OFFICE_DETAILS = [
+  { icon: 'pin',   label: 'Address',      value: MC.address },
+  { icon: 'phone', label: 'Phone',        value: MC.phone },
+  { icon: 'mail',  label: 'Email',        value: MC.email },
+  { icon: 'clock', label: 'Office hours', value: 'Monday – Friday, 9:00am – 5:00pm' },
+  { icon: 'alert', label: 'After hours',  value: 'Support workers available 24/7' },
 ]
 
 export default function ContactPage() {
   const formTabs = [
-    { label: '💬 General Enquiry', content: <GeneralEnquiryForm /> },
-    { label: '📋 Make a Referral', content: <ReferralForm /> },
-    { label: '🏠 SIL Request',     content: <SILRequestForm /> },
-    { label: '📞 Request Callback',content: <CallbackForm /> },
+    { label: 'General enquiry',  content: <GeneralEnquiryForm /> },
+    { label: 'Make a referral',  content: <ReferralForm /> },
+    { label: 'SIL request',      content: <SILRequestForm /> },
+    { label: 'Request callback', content: <CallbackForm /> },
   ]
 
   return (
     <>
-      {/* ── Page Hero ── */}
-      <section style={{ background: '#1a1a2e', padding: '5rem 0 4rem', borderBottom: '3px solid #1a1a2e' }}>
-        <div className="wrap" style={{ textAlign: 'center' }}>
-          <div className="section-label" style={{ display: 'inline-flex', background: '#2EC4B6', color: '#fff', borderColor: '#2EC4B6', marginBottom: '1.5rem' }}>
-            Get in Touch
-          </div>
-          <h1 style={{ color: '#fff', fontSize: 'clamp(2.5rem,5vw,3.75rem)', marginBottom: '1.25rem' }}>
-            We'd love to <span style={{ color: '#FFC947' }}>hear from you</span>
+      {/* ── Page hero ── */}
+      <section className="band--ink" style={{ paddingBlock: 'clamp(3.5rem, 7vw, 5rem)' }}>
+        <div className="wrap">
+          <p className="kicker" style={{ marginBottom: '.75rem' }}>Get in touch</p>
+          <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 3.5rem)', marginBottom: '1rem', maxWidth: '18ch' }}>
+            We'd love to hear from you
           </h1>
-          <p style={{ color: '#9ca3af', fontSize: '1.15rem', maxWidth: 580, margin: '0 auto', lineHeight: 1.7 }}>
-            Whether you're a new participant, a family member, or a support coordinator — reach out for a free, no-obligation conversation. We're here to help.
+          <p className="text-soft" style={{ fontSize: '1.1rem', maxWidth: '56ch', margin: 0, lineHeight: 1.7 }}>
+            Whether you're a new participant, a family member, or a support coordinator, reach out
+            for a free, no-obligation conversation. We're here to help.
           </p>
         </div>
       </section>
 
-      {/* ── Quick Contact Cards ── */}
-      <section style={{ padding: '3rem 0', background: '#fff', borderBottom: '2px solid #e5e7eb' }}>
+      {/* ── Contact methods utility bar ── */}
+      <section className="band--tight">
         <div className="wrap">
-          <div className="grid-3">
-            {QUICK_CARDS.map(card => (
-              <a
-                key={card.title}
-                href={card.href}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className="card" style={{ textAlign: 'center', borderTop: `4px solid ${card.color}`, cursor: 'pointer' }}>
-                  <div style={{ fontSize: '2.5rem', marginBottom: '.75rem' }}>{card.icon}</div>
-                  <h3 style={{ fontFamily: 'var(--font-outfit,Outfit,sans-serif)', fontSize: '1.1rem', marginBottom: '.25rem' }}>{card.title}</h3>
-                  <p style={{ color: '#6b7280', fontSize: '.8rem', marginBottom: '.75rem' }}>{card.sub}</p>
-                  <p style={{ fontWeight: 600, fontSize: '.9rem', color: card.color, marginBottom: '1rem', wordBreak: 'break-all' }}>{card.value}</p>
-                  <span className="btn-candy" style={{ fontSize: '.85rem', padding: '.5rem 1.25rem', background: card.color }}>{card.cta}</span>
-                </div>
+          <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', justifyContent: 'space-between', padding: '1.75rem 2rem' }}>
+            {CONTACT_METHODS.map(m => (
+              <a key={m.title} href={m.href} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', minWidth: 240, flex: 1 }}>
+                <span className="svc-tile" style={{ marginBottom: 0, minWidth: 46 }}>
+                  <Icon name={m.icon} size={20} />
+                </span>
+                <span>
+                  <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem' }}>
+                    {m.title}
+                  </span>
+                  <span className="text-soft" style={{ display: 'block', fontSize: '.8rem', marginBottom: '.2rem' }}>{m.sub}</span>
+                  <span style={{ display: 'block', fontWeight: 600, fontSize: '.92rem', color: 'var(--color-teal-deep)' }}>{m.value}</span>
+                </span>
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Tabbed Forms ── */}
-      <section style={{ padding: '5rem 0' }}>
-        <div className="wrap">
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <div className="section-label" style={{ display: 'inline-flex' }}>Send Us a Message</div>
-            <h2 style={{ fontSize: 'clamp(1.75rem,3vw,2.5rem)' }}>Choose how you'd like to contact us</h2>
+      {/* ── Forms ── */}
+      <section className="band" style={{ paddingTop: '2rem' }}>
+        <div className="wrap" style={{ maxWidth: 860 }}>
+          <span id="referral" aria-hidden="true" />
+          <div style={{ marginBottom: '2rem' }}>
+            <h2 style={{ marginBottom: '.5rem' }}>Send us a message</h2>
+            <p className="text-soft" style={{ maxWidth: '52ch', margin: 0 }}>
+              Choose the form that fits, and we'll route it to the right person.
+            </p>
           </div>
-          <div style={{ maxWidth: 760, margin: '0 auto' }}>
-            <div className="card sh">
-              <Tabs tabs={formTabs} />
-            </div>
-          </div>
+          <Tabs tabs={formTabs} />
         </div>
       </section>
 
-      {/* ── Feedback & Complaints ── */}
-      <section id="feedback" style={{ padding: '5rem 0', background: '#fff', borderTop: '2px solid #e5e7eb' }}>
+      {/* ── Feedback & complaints ── */}
+      <section id="feedback" className="band band--cloud">
         <div className="wrap">
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <div className="section-label" style={{ display: 'inline-flex' }}>Feedback & Complaints</div>
-            <h2 style={{ fontSize: 'clamp(1.75rem,3vw,2.5rem)' }}>Your voice matters</h2>
-            <p style={{ color: '#6b7280', maxWidth: 520, margin: '.75rem auto 0', lineHeight: 1.7 }}>
-              We take all feedback seriously. Complaints help us improve and are handled confidentially within 5 business days.
+          <div style={{ marginBottom: '2.5rem', maxWidth: 620 }}>
+            <h2 style={{ marginBottom: '.5rem' }}>Your voice matters</h2>
+            <p className="text-soft" style={{ lineHeight: 1.7, margin: 0 }}>
+              We take all feedback seriously. Complaints help us improve and are handled
+              confidentially within 5 business days.
             </p>
           </div>
-          <div className="grid-2" style={{ gap: '2rem', maxWidth: 900, margin: '0 auto' }}>
+          <div className="split" style={{ alignItems: 'start' }}>
             <div>
-              <div className="section-label" style={{ marginBottom: '1.5rem', background: '#2EC4B6', color: '#fff', borderColor: '#2EC4B6' }}>Leave Feedback</div>
+              <h3 style={{ marginBottom: '1.25rem' }}>Leave feedback</h3>
               <FeedbackForm />
             </div>
             <div>
-              <div className="section-label" style={{ marginBottom: '1.5rem', background: '#FF6B9D', color: '#fff', borderColor: '#FF6B9D' }}>Lodge a Complaint</div>
+              <h3 style={{ marginBottom: '1.25rem' }}>Lodge a complaint</h3>
               <ComplaintForm />
-              <div style={{ marginTop: '1.5rem', padding: '1.25rem', background: '#f9fafb', borderRadius: 12, border: '1px solid #e5e7eb' }}>
-                <p style={{ fontSize: '.85rem', color: '#6b7280', lineHeight: 1.7 }}>
-                  <strong style={{ color: '#1a1a2e' }}>External complaints:</strong> You can also contact the{' '}
-                  <strong>NDIS Quality and Safeguards Commission</strong> on 1800 035 544 or visit <em>ndiscommission.gov.au</em>.
+              <div style={{ marginTop: '1.5rem', padding: '1.25rem', background: 'var(--color-surface)', borderRadius: 14, border: '1px solid var(--color-mist)' }}>
+                <p style={{ fontSize: '.87rem', lineHeight: 1.7, margin: 0 }} className="text-soft">
+                  <strong style={{ color: 'var(--color-ink)' }}>External complaints:</strong> You can also contact the{' '}
+                  <strong style={{ color: 'var(--color-ink)' }}>NDIS Quality and Safeguards Commission</strong> on
+                  1800 035 544 or visit ndiscommission.gov.au.
                 </p>
               </div>
             </div>
@@ -111,44 +117,47 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* ── Office Location ── */}
-      <section id="location" style={{ background: '#1a1a2e', padding: '5rem 0', borderTop: '3px solid #1a1a2e' }}>
+      {/* ── Office ── */}
+      <section id="location" className="band band--ink">
         <div className="wrap">
-          <div className="grid-2" style={{ alignItems: 'center', gap: '4rem' }}>
+          <div className="split" style={{ alignItems: 'start' }}>
             <div>
-              <div className="section-label" style={{ background: '#FFC947', borderColor: '#FFC947', marginBottom: '1.5rem' }}>
-                📍 Our Office
-              </div>
-              <h2 style={{ color: '#fff', fontSize: 'clamp(1.75rem,3vw,2.5rem)', marginBottom: '1.5rem' }}>
-                Visit us in <span style={{ color: '#FFC947' }}>Wollert, VIC</span>
+              <h2 style={{ marginBottom: '1.5rem' }}>
+                Visit us in <span style={{ color: 'var(--color-gold)' }}>Wollert, VIC</span>
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                {[
-                  { icon: '📍', label: 'Address',    value: MC.address },
-                  { icon: '📞', label: 'Phone',      value: MC.phone },
-                  { icon: '✉️', label: 'Email',      value: MC.email },
-                  { icon: '🕐', label: 'Office Hours', value: 'Monday – Friday, 9:00am – 5:00pm' },
-                  { icon: '🚨', label: 'After Hours', value: 'Support workers available 24/7' },
-                ].map(item => (
+                {OFFICE_DETAILS.map(item => (
                   <div key={item.label} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                    <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,201,71,.15)', border: '2px solid #FFC947', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', minWidth: 40 }}>
-                      {item.icon}
-                    </div>
+                    <span style={{
+                      width: 40, height: 40, minWidth: 40, borderRadius: 12,
+                      border: '1.5px solid var(--color-gold)', color: 'var(--color-gold)',
+                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                    }}>
+                      <Icon name={item.icon} size={18} />
+                    </span>
                     <div>
-                      <div style={{ color: '#6b7280', fontSize: '.8rem', textTransform: 'uppercase', letterSpacing: '.06em', fontFamily: 'var(--font-outfit,Outfit,sans-serif)', fontWeight: 700 }}>{item.label}</div>
-                      <div style={{ color: '#fff', fontSize: '.95rem', marginTop: '.1rem' }}>{item.value}</div>
+                      <div className="text-soft" style={{ fontSize: '.78rem', textTransform: 'uppercase', letterSpacing: '.08em', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
+                        {item.label}
+                      </div>
+                      <div style={{ fontSize: '.95rem', marginTop: '.15rem' }}>{item.value}</div>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <div>
-              <div
-                className="img-placeholder"
-                style={{ height: 380, borderRadius: 20, border: '3px solid #FFC947', boxShadow: '6px 6px 0 #FFC947' }}
-              >
-                <span>📍 Map Placeholder – Wollert VIC 3750</span>
-              </div>
+            <div style={{
+              minHeight: 340, borderRadius: '180px 180px 22px 22px',
+              background: 'oklch(30% 0.04 205)',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+              gap: '.75rem', padding: '2rem', textAlign: 'center',
+            }}>
+              <Icon name="pin" size={34} className="text-soft" />
+              <p className="text-soft" style={{ fontFamily: 'var(--font-display)', fontWeight: 600, margin: 0 }}>
+                {MC.address}
+              </p>
+              <p className="text-soft" style={{ fontSize: '.85rem', margin: 0 }}>
+                Map coming soon. Directions provided when you book a visit.
+              </p>
             </div>
           </div>
         </div>
