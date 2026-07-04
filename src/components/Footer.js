@@ -36,7 +36,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="band--ink" style={{ paddingBlock: '4rem 2rem' }}>
+    <footer className="band--ink" style={{ paddingBlock: '4rem 2rem', borderTop: '1px solid oklch(100% 0 0 / .14)' }}>
       <div className="wrap">
 
         <div className="grid-4" style={{ marginBottom: '3rem', gap: '2.5rem' }}>

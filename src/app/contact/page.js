@@ -120,19 +120,19 @@ export default function ContactPage() {
       </section>
 
       {/* ── Office ── */}
-      <section id="location" className="band band--ink">
+      <section id="location" className="band">
         <div className="wrap">
           <div className="split" style={{ alignItems: 'start' }}>
             <div>
               <h2 style={{ marginBottom: '1.5rem' }}>
-                Visit us in <span style={{ color: 'var(--color-gold)' }}>Wollert, VIC</span>
+                Visit us in <span style={{ color: 'var(--color-teal)' }}>Wollert, VIC</span>
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 {OFFICE_DETAILS.map(item => (
                   <div key={item.label} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
                     <span style={{
                       width: 40, height: 40, minWidth: 40, borderRadius: 12,
-                      border: '1.5px solid var(--color-gold)', color: 'var(--color-gold)',
+                      border: '1.5px solid var(--color-teal)', color: 'var(--color-teal-deep)',
                       display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                     }}>
                       <Icon name={item.icon} size={18} />
@@ -149,12 +149,12 @@ export default function ContactPage() {
             </div>
             <div style={{
               minHeight: 340, borderRadius: '180px 180px 22px 22px',
-              background: 'oklch(30% 0.04 205)',
+              background: 'var(--color-cloud)',
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
               gap: '.75rem', padding: '2rem', textAlign: 'center',
             }}>
               <Icon name="pin" size={34} className="text-soft" />
-              <p className="text-soft" style={{ fontFamily: 'var(--font-display)', fontWeight: 600, margin: 0 }}>
+              <p style={{ fontFamily: 'var(--font-display)', fontWeight: 600, margin: 0 }}>
                 {MC.address}
               </p>
               <p className="text-soft" style={{ fontSize: '.85rem', margin: 0 }}>

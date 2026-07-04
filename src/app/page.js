@@ -373,9 +373,9 @@ export default function Home() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="band band--ink" style={{ position: 'relative', overflow: 'hidden' }}>
+      <section className="band band--teal" style={{ position: 'relative', overflow: 'hidden' }}>
         <div aria-hidden="true" style={{ position: 'absolute', top: '2.5rem', right: '6%', display: 'flex', gap: 12, opacity: .5 }}>
-          <span style={{ width: 20, height: 20, borderRadius: 999, background: 'var(--color-teal)' }} />
+          <span style={{ width: 20, height: 20, borderRadius: 999, background: 'var(--color-paper)' }} />
           <span style={{ width: 20, height: 20, borderRadius: 999, background: 'var(--color-gold)' }} />
           <span style={{ width: 20, height: 20, borderRadius: 999, background: 'var(--color-leaf)' }} />
         </div>
