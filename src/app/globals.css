@@ -340,10 +340,20 @@ input[type="checkbox"] { accent-color: var(--color-teal); width: 16px; height: 1
   border: 1px solid var(--color-mist); border-radius: 14px;
   box-shadow: 0 16px 40px -16px oklch(25% 0.035 210 / .35);
   min-width: 220px; padding: .5rem;
-  display: none; z-index: 200;
+  z-index: 200;
+  opacity: 0; visibility: hidden; transform: translateY(4px);
+  /* grace period: menu stays interactive briefly after the pointer leaves */
+  transition: opacity .15s cubic-bezier(.22,1,.36,1), transform .15s cubic-bezier(.22,1,.36,1), visibility 0s linear .25s;
+}
+/* invisible bridge across the 8px gap so hover never breaks mid-travel */
+.nav-dropdown-menu::before {
+  content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px;
 }
 .nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu { display: block; }
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1; visibility: visible; transform: none;
+  transition-delay: 0s;
+}
 .nav-dropdown-menu a {
   display: block; padding: .625rem .875rem; border-radius: 8px;
   font-family: var(--font-body); font-weight: 500; font-size: .9rem;
