@@ -114,9 +114,15 @@ export default function Footer() {
           <p className="text-soft" style={{ fontSize: '.8rem', margin: 0 }}>
             © {year} Modus Care. All rights reserved.
           </p>
-          <div style={{ display: 'flex', gap: '1.5rem' }}>
-            {['Privacy Policy', 'Terms of Service', 'Accessibility'].map(label => (
-              <span key={label} className="text-soft" style={{ fontSize: '.8rem' }}>{label}</span>
+          <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+            {[
+              ['/privacy', 'Privacy Policy'],
+              ['/terms', 'Terms of Service'],
+              ['/accessibility', 'Accessibility'],
+            ].map(([href, label]) => (
+              <Link key={href} href={href} className="footer-link" style={{ fontSize: '.8rem', marginBottom: 0 }}>
+                {label}
+              </Link>
             ))}
           </div>
         </div>
