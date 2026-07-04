@@ -21,18 +21,31 @@ export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
     }
     if (param) select(param)
     else if (window.location.hash) select(window.location.hash.slice(1))
+    else setActive(defaultTab) // plain URL means default state
 
     const onHash = () => select(window.location.hash.slice(1))
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
-  }, [param, tabs])
+  }, [param, tabs, defaultTab])
+
+  // Keep the URL in sync with manual tab choices so a later navigation to
+  // ?paramKey=x is always a real change (same-URL clicks would otherwise
+  // do nothing when the user has switched tabs in the meantime).
+  const choose = (i) => {
+    setActive(i)
+    const hash = tabs[i]?.hash
+    if (!hash) return
+    const sp = new URLSearchParams(window.location.search)
+    sp.set(paramKey, hash)
+    window.history.replaceState(null, '', `${window.location.pathname}?${sp}`)
+  }
 
   const onKeyDown = (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
     e.preventDefault()
     const dir = e.key === 'ArrowRight' ? 1 : -1
     const next = (active + dir + tabs.length) % tabs.length
-    setActive(next)
+    choose(next)
     tabRefs.current[next]?.focus()
   }
 
@@ -49,7 +62,7 @@ export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
             aria-selected={active === i}
             aria-controls={`${baseId}-panel-${i}`}
             tabIndex={active === i ? 0 : -1}
-            onClick={() => setActive(i)}
+            onClick={() => choose(i)}
             onKeyDown={onKeyDown}
           >
             {tab.label}

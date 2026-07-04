@@ -114,6 +114,7 @@ function ServicesContent() {
     }
     if (catParam) apply(catParam)
     else if (window.location.hash) apply(window.location.hash.slice(1))
+    else apply('all') // plain URL means no filter
 
     const onHash = () => apply(window.location.hash.slice(1))
     window.addEventListener('hashchange', onHash)

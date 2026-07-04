@@ -233,7 +233,7 @@ export default function CareersPage() {
             Be part of a team that makes a real difference every day. We're looking for passionate,
             dedicated people who want to build meaningful careers in disability support.
           </p>
-          <a href="#apply" className="btn btn--gold">View open roles</a>
+          <a href="#roles" className="btn btn--gold">View open roles</a>
         </div>
       </section>
 
@@ -261,7 +261,7 @@ export default function CareersPage() {
       </section>
 
       {/* ── Open positions ── */}
-      <section className="band band--cloud">
+      <section id="roles" className="band band--cloud">
         <div className="wrap" style={{ maxWidth: 900 }}>
           <div style={{ marginBottom: '2.5rem' }}>
             <h2 style={{ marginBottom: '.5rem' }}>Current opportunities</h2>

@@ -59,6 +59,16 @@ img { display: block; max-width: 100%; }
 button { cursor: pointer; font-family: inherit; }
 [id] { scroll-margin-top: 90px; }
 
+/* ─── Skip link ─── */
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 300;
+  background: var(--color-ink); color: var(--color-paper);
+  font-family: var(--font-display); font-weight: 600; font-size: .95rem;
+  padding: .7rem 1.3rem; border-radius: 999px;
+  transition: top .15s;
+}
+.skip-link:focus-visible { top: 1rem; }
+
 /* ─── Focus ─── */
 :focus-visible {
   outline: 3px solid var(--color-teal);
