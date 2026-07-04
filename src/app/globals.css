@@ -499,6 +499,31 @@ input[type="checkbox"] { accent-color: var(--color-teal); width: 16px; height: 1
   padding: clamp(1.5rem, 3vw, 2.5rem);
 }
 
+/* ─── Mosaic tiles (values / benefits) ─── */
+.mosaic { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
+.mosaic > * { border-radius: 18px; padding: 1.6rem; }
+.mosaic > :nth-child(1) { grid-column: span 2; }
+.mosaic > :nth-child(2) { grid-column: span 4; }
+.mosaic > :nth-child(3) { grid-column: span 3; }
+.mosaic > :nth-child(4) { grid-column: span 3; }
+.mosaic > :nth-child(5) { grid-column: span 4; }
+.mosaic > :nth-child(6) { grid-column: span 2; }
+.mosaic > :nth-child(odd) { background: var(--color-surface); border: 1px solid var(--color-mist); }
+.mosaic > :nth-child(even) { background: var(--color-cloud); }
+@media (max-width: 880px) {
+  .mosaic > :nth-child(n) { grid-column: span 6; }
+}
+
+/* ─── Triptych (mission / vision / promise) ─── */
+.triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
+.triptych > * { border-left: 1px solid var(--color-mist); padding-left: clamp(1.25rem, 3vw, 2rem); }
+.triptych > :first-child { border-left: none; padding-left: 0; }
+@media (max-width: 880px) {
+  .triptych { grid-template-columns: 1fr; }
+  .triptych > * { border-left: none; padding-left: 0; border-top: 1px solid var(--color-mist); padding-top: 1.5rem; }
+  .triptych > :first-child { border-top: none; padding-top: 0; }
+}
+
 /* ─── Muted text helpers ─── */
 .text-soft { color: var(--color-ink-soft); }
 .band--ink .text-soft, .band--teal .text-soft { color: var(--color-on-dark-soft); }
