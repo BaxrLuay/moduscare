@@ -3,6 +3,7 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 import Counter from '@/components/Counter'
 import Icon from '@/components/Icon'
+import { CATEGORIES, categoryCount } from '@/data/services'
 
 const STEPS = [
   { num: '01', title: 'Contact us',         body: 'Reach out by phone, email, or our online form. We listen with no obligation.' },
@@ -11,13 +12,22 @@ const STEPS = [
   { num: '04', title: 'Start your journey', body: 'Your matched support worker begins, and we check in regularly to keep things on track.' },
 ]
 
-const CATEGORY_LINKS = [
-  { href: '/services?cat=daily#daily',         icon: 'daily',        label: 'Daily Living',   count: 7 },
-  { href: '/services?cat=accommodation#accommodation', icon: 'sil',          label: 'Accommodation',  count: 2 },
-  { href: '/services?cat=community#community',     icon: 'community',    label: 'Community',      count: 4 },
-  { href: '/services?cat=therapeutic#therapeutic',   icon: 'allied',       label: 'Therapeutic',    count: 3 },
-  { href: '/services?cat=coordination#coordination',  icon: 'coordination', label: 'Coordination',   count: 2 },
-]
+const CATEGORY_ICONS = {
+  daily: 'daily',
+  accommodation: 'sil',
+  community: 'community',
+  therapeutic: 'allied',
+  coordination: 'coordination',
+}
+
+// Counts derive from the shared services catalogue so they can never
+// drift from what the services page actually shows.
+const CATEGORY_LINKS = CATEGORIES.filter(c => c.id !== 'all').map(c => ({
+  href: `/services?cat=${c.id}#${c.id}`,
+  icon: CATEGORY_ICONS[c.id],
+  label: c.label,
+  count: categoryCount(c.id),
+}))
 
 const FEATURED_SERVICES = [
   {
