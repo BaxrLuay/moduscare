@@ -34,60 +34,70 @@ export default function BudgetCalculator() {
 
   const fmt = (n) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(n)
 
-  const fieldSt = { marginBottom: 0 }
-
   return (
     <div>
-      <div className="grid-2" style={{ gap: '1.25rem', marginBottom: '1.25rem' }}>
-        <div style={fieldSt}>
-          <label className="input-label">Support Type</label>
-          <select className="input-field" value={service} onChange={e => setService(e.target.value)}>
-            {SERVICES.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
-          </select>
-        </div>
-        <div style={fieldSt}>
-          <label className="input-label">Rate info</label>
-          <div className="input-field" style={{ display: 'flex', alignItems: 'center', gap: '.5rem', fontSize: '.85rem', color: '#6b7280' }}>
-            WD ${r.weekday} · Sat ${r.saturday} · Sun ${r.sunday} · PH ${r.ph}
-          </div>
-        </div>
+      <div style={{ marginBottom: '1.25rem' }}>
+        <label className="input-label" htmlFor="calc-service">Support type</label>
+        <select id="calc-service" className="input-field" value={service} onChange={e => setService(e.target.value)}>
+          {SERVICES.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+        </select>
+        <p className="text-soft" style={{ fontSize: '.82rem', margin: '.5rem 0 0' }}>
+          Weekday ${r.weekday} · Saturday ${r.saturday} · Sunday ${r.sunday} · Public holiday ${r.ph}
+        </p>
       </div>
 
-      <p style={{ fontFamily: 'var(--font-outfit,Outfit,sans-serif)', fontWeight: 700, marginBottom: '.75rem', fontSize: '.95rem' }}>
+      <p className="form-heading" style={{ fontSize: '.95rem' }}>
         Sessions / hours per week:
       </p>
-      <div className="grid-4" style={{ gap: '1rem', marginBottom: '1.5rem' }}>
+      <div className="grid-4" style={{ gap: '1rem', marginBottom: '1.5rem', gridTemplateColumns: 'repeat(2, 1fr)' }}>
         {[
-          { label: 'Weekday',      value: weekday,  set: setWeekday },
-          { label: 'Saturday',     value: saturday, set: setSaturday },
-          { label: 'Sunday',       value: sunday,   set: setSunday },
-          { label: 'Public Hol.', value: ph,        set: setPh },
-        ].map(({ label, value, set }) => (
-          <div key={label}>
-            <label className="input-label">{label}</label>
+          { id: 'calc-wd',  label: 'Weekday',        value: weekday,  set: setWeekday },
+          { id: 'calc-sat', label: 'Saturday',       value: saturday, set: setSaturday },
+          { id: 'calc-sun', label: 'Sunday',         value: sunday,   set: setSunday },
+          { id: 'calc-ph',  label: 'Public holiday', value: ph,       set: setPh },
+        ].map(({ id, label, value, set }) => (
+          <div key={id}>
+            <label className="input-label" htmlFor={id}>{label}</label>
             <input
+              id={id}
               type="number" min="0" max="24" step="0.5"
               className="input-field"
               value={value}
-              onChange={e => set(Number(e.target.value))}
+              onChange={e => set(Math.max(0, Number(e.target.value) || 0))}
             />
           </div>
         ))}
       </div>
 
-      <div style={{ background: '#1a1a2e', color: '#fff', borderRadius: '16px', padding: '1.5rem', border: '2px solid #1a1a2e', boxShadow: '4px 4px 0 #7B2FBE' }}>
-        <div className="grid-2" style={{ gap: '1rem', marginBottom: '1rem' }}>
-          <div style={{ textAlign: 'center', background: 'rgba(255,255,255,.08)', borderRadius: '12px', padding: '1.25rem' }}>
-            <div style={{ fontSize: '.75rem', color: '#9ca3af', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '.25rem' }}>Weekly Cost</div>
-            <div style={{ fontSize: '2rem', fontFamily: 'var(--font-outfit,Outfit,sans-serif)', fontWeight: 800, color: '#FFC947' }}>{fmt(weekly)}</div>
+      <div
+        aria-live="polite"
+        style={{
+          background: 'var(--color-ink)',
+          color: 'var(--color-paper)',
+          borderRadius: 18,
+          padding: '1.5rem',
+        }}
+      >
+        <div style={{ display: 'flex', gap: '2.5rem', flexWrap: 'wrap', marginBottom: '.75rem' }}>
+          <div>
+            <div className="text-soft" style={{ fontSize: '.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '.25rem', color: 'var(--color-on-dark-soft)' }}>
+              Weekly cost
+            </div>
+            <div style={{ fontSize: '2rem', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--color-gold)' }}>
+              {fmt(weekly)}
+            </div>
           </div>
-          <div style={{ textAlign: 'center', background: 'rgba(255,255,255,.08)', borderRadius: '12px', padding: '1.25rem' }}>
-            <div style={{ fontSize: '.75rem', color: '#9ca3af', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '.25rem' }}>Annual Cost</div>
-            <div style={{ fontSize: '2rem', fontFamily: 'var(--font-outfit,Outfit,sans-serif)', fontWeight: 800, color: '#FF6B9D' }}>{fmt(annual)}</div>
+          <div>
+            <div style={{ fontSize: '.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.06em', marginBottom: '.25rem', color: 'var(--color-on-dark-soft)' }}>
+              Annual cost
+            </div>
+            <div style={{ fontSize: '2rem', fontFamily: 'var(--font-display)', fontWeight: 700 }}>
+              {fmt(annual)}
+            </div>
           </div>
         </div>
-        <p style={{ fontSize: '.75rem', color: '#6b7280', textAlign: 'center' }}>
-          Based on NDIS 2024–25 price guide. Estimates only — actual funding depends on your NDIS plan.
+        <p style={{ fontSize: '.78rem', color: 'var(--color-on-dark-soft)', margin: 0 }}>
+          Based on the NDIS 2024–25 price guide. Estimates only: actual funding depends on your NDIS plan.
         </p>
       </div>
     </div>

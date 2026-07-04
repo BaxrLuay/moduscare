@@ -2,6 +2,7 @@
 import { useState, createContext, useContext, useCallback, useMemo } from 'react'
 import Nav from './Nav'
 import Footer from './Footer'
+import Icon from './Icon'
 
 export const ModalContext = createContext(null)
 export const ToastContext = createContext(null)
@@ -71,7 +72,10 @@ export default function Providers({ children }) {
         {/* Toast container */}
         <div className="toast-container">
           {toasts.map(t => (
-            <div key={t.id} className={`toast-item ${t.type}`}>{t.msg}</div>
+            <div key={t.id} className={`toast-item ${t.type}`}>
+              <Icon name={t.type === 'success' ? 'check' : 'alert'} size={16} />
+              {t.msg}
+            </div>
           ))}
         </div>
       </ToastContext.Provider>

@@ -40,7 +40,7 @@ export function GeneralEnquiryForm() {
       <Field label="Message" id="gen-msg" required>
         <textarea id="gen-msg" className="input-field" rows={5} required style={{ resize: 'vertical' }} />
       </Field>
-      <button type="submit" className="btn-candy" disabled={loading}>
+      <button type="submit" className="btn" disabled={loading}>
         {loading ? 'Sending…' : 'Send Message'}
       </button>
     </form>
@@ -52,7 +52,7 @@ export function ReferralForm() {
   const services = ['Daily Living', 'Personal Care', 'SIL', 'Community Access', 'Support Coordination', 'Plan Management', 'Allied Health', 'Transport']
   return (
     <form onSubmit={handleSubmit}>
-      <p style={{ fontWeight: 700, marginBottom: '.75rem', fontFamily: 'var(--font-outfit,Outfit,sans-serif)' }}>Referrer Details</p>
+      <p className="form-heading">Referrer Details</p>
       <div className="grid-2">
         <Field label="Your Name" id="ref-name" required />
         <Field label="Organisation" id="ref-org" />
@@ -61,7 +61,7 @@ export function ReferralForm() {
         <Field label="Email" id="ref-email" type="email" required />
         <Field label="Phone" id="ref-phone" type="tel" required />
       </div>
-      <p style={{ fontWeight: 700, margin: '1.25rem 0 .75rem', fontFamily: 'var(--font-outfit,Outfit,sans-serif)' }}>Participant Details</p>
+      <p className="form-heading" style={{ marginTop: '1.25rem' }}>Participant Details</p>
       <div className="grid-2">
         <Field label="Participant Name" id="ref-pname" required />
         <Field label="Date of Birth"   id="ref-dob"   type="date" />
@@ -80,7 +80,7 @@ export function ReferralForm() {
       <Field label="Additional Notes" id="ref-notes">
         <textarea id="ref-notes" className="input-field" rows={4} style={{ resize: 'vertical' }} />
       </Field>
-      <button type="submit" className="btn-candy btn-candy--accent" disabled={loading}>
+      <button type="submit" className="btn" disabled={loading}>
         {loading ? 'Submitting…' : 'Submit Referral'}
       </button>
     </form>
@@ -110,7 +110,7 @@ export function SILRequestForm() {
       <Field label="Support Needs Description" id="sil-needs" required>
         <textarea id="sil-needs" className="input-field" rows={5} required style={{ resize: 'vertical' }} placeholder="Describe daily support needs, primary disability, and any other relevant information." />
       </Field>
-      <button type="submit" className="btn-candy btn-candy--emerald" disabled={loading}>
+      <button type="submit" className="btn" disabled={loading}>
         {loading ? 'Submitting…' : 'Submit SIL Request'}
       </button>
     </form>
@@ -138,7 +138,7 @@ export function CallbackForm() {
           {['General enquiry', 'NDIS information', 'Service enquiry', 'Referral', 'Other'].map(o => <option key={o}>{o}</option>)}
         </select>
       </Field>
-      <button type="submit" className="btn-candy btn-candy--amber" disabled={loading}>
+      <button type="submit" className="btn" disabled={loading}>
         {loading ? 'Booking…' : 'Book Callback'}
       </button>
     </form>
@@ -160,13 +160,13 @@ export function FeedbackForm() {
       <Field label="Rating" id="fb-rating" required>
         <select id="fb-rating" className="input-field" required>
           <option value="">Select…</option>
-          {['⭐⭐⭐⭐⭐ Excellent', '⭐⭐⭐⭐ Good', '⭐⭐⭐ Average', '⭐⭐ Poor', '⭐ Very Poor'].map(o => <option key={o}>{o}</option>)}
+          {['Excellent', 'Good', 'Average', 'Poor', 'Very poor'].map(o => <option key={o}>{o}</option>)}
         </select>
       </Field>
       <Field label="Your Feedback" id="fb-msg" required>
         <textarea id="fb-msg" className="input-field" rows={4} required style={{ resize: 'vertical' }} />
       </Field>
-      <button type="submit" className="btn-candy btn-candy--emerald" disabled={loading}>
+      <button type="submit" className="btn" disabled={loading}>
         {loading ? 'Sending…' : 'Submit Feedback'}
       </button>
     </form>
@@ -187,7 +187,7 @@ export function ComplaintForm() {
       <Field label="Preferred Resolution" id="cmp-res">
         <textarea id="cmp-res" className="input-field" rows={3} style={{ resize: 'vertical' }} />
       </Field>
-      <button type="submit" className="btn-candy btn-candy--dark" disabled={loading}>
+      <button type="submit" className="btn" disabled={loading}>
         {loading ? 'Submitting…' : 'Lodge Complaint'}
       </button>
     </form>

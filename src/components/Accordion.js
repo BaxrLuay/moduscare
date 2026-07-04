@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import Icon from './Icon'
 
 export default function Accordion({ items, allowMultiple = false }) {
   const [openIndexes, setOpenIndexes] = useState([])
@@ -23,18 +24,19 @@ export default function Accordion({ items, allowMultiple = false }) {
           <button
             className="accordion-trigger"
             data-open={isOpen(i) ? 'true' : 'false'}
+            aria-expanded={isOpen(i)}
             onClick={() => toggle(i)}
           >
-            <span>{item.title || item.question}</span>
-            <span style={{ fontSize: '1.25rem', fontWeight: 400, minWidth: 20 }}>
-              {isOpen(i) ? '−' : '+'}
-            </span>
+            <span style={{ flex: 1 }}>{item.title || item.question}</span>
+            <Icon name={isOpen(i) ? 'minus' : 'plus'} size={18} />
           </button>
-          <div className="accordion-body" style={{ maxHeight: isOpen(i) ? '800px' : '0' }}>
-            <div className="accordion-body-inner">
-              {typeof item.content === 'string'
-                ? <div dangerouslySetInnerHTML={{ __html: item.content }} />
-                : item.content || item.answer}
+          <div className="accordion-body" data-open={isOpen(i) ? 'true' : 'false'}>
+            <div>
+              <div className="accordion-body-inner">
+                {typeof item.content === 'string'
+                  ? <div dangerouslySetInnerHTML={{ __html: item.content }} />
+                  : item.content || item.answer}
+              </div>
             </div>
           </div>
         </div>
