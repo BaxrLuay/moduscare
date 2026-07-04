@@ -29,10 +29,10 @@ const OFFICE_DETAILS = [
 
 export default function ContactPage() {
   const formTabs = [
-    { label: 'General enquiry',  content: <GeneralEnquiryForm /> },
-    { label: 'Make a referral',  content: <ReferralForm /> },
-    { label: 'SIL request',      content: <SILRequestForm /> },
-    { label: 'Request callback', content: <CallbackForm /> },
+    { label: 'General enquiry',  hash: 'enquiry',  content: <GeneralEnquiryForm /> },
+    { label: 'Make a referral',  hash: 'referral', content: <ReferralForm /> },
+    { label: 'SIL request',      hash: 'sil',      content: <SILRequestForm /> },
+    { label: 'Request callback', hash: 'callback', content: <CallbackForm /> },
   ]
 
   return (
@@ -76,7 +76,9 @@ export default function ContactPage() {
       {/* ── Forms ── */}
       <section className="band" style={{ paddingTop: '2rem' }}>
         <div className="wrap" style={{ maxWidth: 860 }}>
-          <span id="referral" aria-hidden="true" />
+          {['enquiry', 'referral', 'sil', 'callback'].map(id => (
+            <span key={id} id={id} aria-hidden="true" />
+          ))}
           <div style={{ marginBottom: '2rem' }}>
             <h2 style={{ marginBottom: '.5rem' }}>Send us a message</h2>
             <p className="text-soft" style={{ maxWidth: '52ch', margin: 0 }}>

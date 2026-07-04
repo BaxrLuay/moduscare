@@ -1,10 +1,24 @@
 'use client'
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
+// tabs: [{ label, content, hash? }] — when a tab has a hash, visiting or
+// navigating to #that-hash selects it automatically (deep-linkable tabs).
 export default function Tabs({ tabs, defaultTab = 0 }) {
   const [active, setActive] = useState(defaultTab)
   const baseId = useId()
   const tabRefs = useRef([])
+
+  useEffect(() => {
+    const applyHash = () => {
+      const h = window.location.hash.slice(1)
+      if (!h) return
+      const i = tabs.findIndex(t => t.hash === h)
+      if (i >= 0) setActive(i)
+    }
+    applyHash()
+    window.addEventListener('hashchange', applyHash)
+    return () => window.removeEventListener('hashchange', applyHash)
+  }, [tabs])
 
   const onKeyDown = (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return

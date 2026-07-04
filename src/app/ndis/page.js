@@ -317,10 +317,13 @@ export default function NDISPage() {
               Two audiences, one standard of care.
             </p>
           </div>
+          {['participants', 'coordinators'].map(id => (
+            <span key={id} id={id} aria-hidden="true" />
+          ))}
           <Tabs
             tabs={[
-              { label: 'Participants & families', content: participantContent },
-              { label: 'Support coordinators',    content: coordinatorContent },
+              { label: 'Participants & families', hash: 'participants', content: participantContent },
+              { label: 'Support coordinators',    hash: 'coordinators', content: coordinatorContent },
             ]}
           />
         </div>

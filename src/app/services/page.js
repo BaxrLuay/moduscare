@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 
@@ -99,6 +99,28 @@ export default function ServicesPage() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [expandedId, setExpandedId] = useState(null)
 
+  // Deep links like /services#community pre-select the matching filter,
+  // both on first load and when a category link is clicked on this page.
+  useEffect(() => {
+    const applyHash = () => {
+      const h = window.location.hash.slice(1)
+      if (CATEGORIES.some(c => c.id === h)) {
+        setActiveCategory(h)
+        setExpandedId(null)
+      }
+    }
+    applyHash()
+    window.addEventListener('hashchange', applyHash)
+    return () => window.removeEventListener('hashchange', applyHash)
+  }, [])
+
+  const selectCategory = (id) => {
+    setActiveCategory(id)
+    setExpandedId(null)
+    const url = id === 'all' ? window.location.pathname : `#${id}`
+    window.history.replaceState(null, '', url)
+  }
+
   const filtered = activeCategory === 'all'
     ? SERVICES
     : SERVICES.filter(s => s.category === activeCategory)
@@ -134,7 +156,7 @@ export default function ServicesPage() {
                 className="tab-btn"
                 data-active={activeCategory === cat.id ? 'true' : 'false'}
                 aria-pressed={activeCategory === cat.id}
-                onClick={() => { setActiveCategory(cat.id); setExpandedId(null) }}
+                onClick={() => selectCategory(cat.id)}
               >
                 {cat.label}
               </button>
