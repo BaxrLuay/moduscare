@@ -65,7 +65,7 @@ export default function Home() {
           <div className="split split--hero">
             <div>
               <h1 className="hero-enter d1">
-                Support that puts <span style={{ color: 'var(--color-teal)' }}>you</span> first
+                Support that puts <span style={{ color: 'var(--color-teal)' }}>you first</span>
               </h1>
               <p className="text-soft hero-enter d2" style={{ fontSize: '1.15rem', maxWidth: '48ch', marginBottom: '2rem' }}>
                 Person-centred NDIS support services across Victoria. From daily living to supported
