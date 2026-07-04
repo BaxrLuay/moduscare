@@ -3,7 +3,6 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 import Counter from '@/components/Counter'
 import Icon from '@/components/Icon'
-import Dots from '@/components/Dots'
 
 const STEPS = [
   { num: '01', title: 'Contact us',         body: 'Reach out by phone, email, or our online form. We listen with no obligation.' },
@@ -65,11 +64,8 @@ export default function Home() {
         <div className="wrap">
           <div className="split split--hero">
             <div>
-              <div className="kicker hero-enter">
-                <Dots /> Registered NDIS provider
-              </div>
               <h1 className="hero-enter d1">
-                Support that puts <span style={{ color: 'var(--color-teal)' }}>you first</span>
+                Support that puts <span style={{ color: 'var(--color-teal)' }}>you</span> first
               </h1>
               <p className="text-soft hero-enter d2" style={{ fontSize: '1.15rem', maxWidth: '48ch', marginBottom: '2rem' }}>
                 Person-centred NDIS support services across Victoria. From daily living to supported
