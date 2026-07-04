@@ -170,9 +170,9 @@ function ServicesContent() {
             </p>
           </div>
           <div className="journey">
-            <svg className="journey-connector" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+            <svg className="journey-connector" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
               <path
-                d="M0 20 C 120 -8, 240 44, 375 20 S 630 -8, 750 20 S 940 40, 1000 20"
+                d="M27 30 C 113 6, 199 54, 285 30 S 456 6, 542 30 S 714 54, 800 30 S 942 12, 992 30"
                 fill="none" stroke="currentColor" strokeWidth="2"
                 strokeDasharray="1 8" strokeLinecap="round"
               />

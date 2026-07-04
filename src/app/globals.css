@@ -284,8 +284,10 @@ input[type="checkbox"] { accent-color: var(--color-teal); width: 16px; height: 1
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
 }
 .journey-connector {
-  position: absolute; left: 4%; right: 4%; top: 30px;
-  width: 92%; height: 40px;
+  /* spans the full row; its vertical midline (y=30 of the 60-unit viewBox)
+     runs through the centre of the 60px number circles */
+  position: absolute; left: 0; right: 0; top: 0;
+  width: 100%; height: 60px;
   color: var(--color-teal);
   opacity: .45;
   pointer-events: none;
@@ -298,7 +300,7 @@ input[type="checkbox"] { accent-color: var(--color-teal); width: 16px; height: 1
   font-family: var(--font-display); font-weight: 700; font-size: 1.35rem;
   display: grid; place-items: center;
   position: relative; z-index: 1;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 /* ─── Price table ─── */
