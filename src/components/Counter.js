@@ -31,5 +31,14 @@ export default function Counter({ target, suffix = '', duration = 2000 }) {
     return () => observer.disconnect()
   }, [target, duration])
 
-  return <span ref={ref}>{count}{suffix}</span>
+  // The invisible copy of the final value reserves the full width up front,
+  // so the surrounding sentence never reflows while the number counts up.
+  return (
+    <span ref={ref} style={{ display: 'inline-grid', fontVariantNumeric: 'tabular-nums' }}>
+      <span aria-hidden="true" style={{ visibility: 'hidden', gridArea: '1 / 1' }}>
+        {target}{suffix}
+      </span>
+      <span style={{ gridArea: '1 / 1' }}>{count}{suffix}</span>
+    </span>
+  )
 }
