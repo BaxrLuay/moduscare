@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -140,7 +141,7 @@ const coordinatorContent = (
           </div>
         ))}
       </div>
-      <Link href="/contact#referral" className="btn">Make a referral</Link>
+      <Link href="/contact?form=referral#referral" className="btn">Make a referral</Link>
     </div>
   </div>
 )
@@ -320,12 +321,15 @@ export default function NDISPage() {
           {['participants', 'coordinators'].map(id => (
             <span key={id} id={id} aria-hidden="true" />
           ))}
-          <Tabs
-            tabs={[
-              { label: 'Participants & families', hash: 'participants', content: participantContent },
-              { label: 'Support coordinators',    hash: 'coordinators', content: coordinatorContent },
-            ]}
-          />
+          <Suspense fallback={null}>
+            <Tabs
+              paramKey="tab"
+              tabs={[
+                { label: 'Participants & families', hash: 'participants', content: participantContent },
+                { label: 'Support coordinators',    hash: 'coordinators', content: coordinatorContent },
+              ]}
+            />
+          </Suspense>
         </div>
       </section>
 

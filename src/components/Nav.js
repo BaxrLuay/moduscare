@@ -11,11 +11,11 @@ const LINKS = [
   {
     href: '/services', label: 'Services',
     dropdown: [
-      { href: '/services#daily',         label: 'Daily Living' },
-      { href: '/services#accommodation', label: 'Accommodation' },
-      { href: '/services#community',     label: 'Community' },
-      { href: '/services#therapeutic',   label: 'Therapeutic' },
-      { href: '/services#coordination',  label: 'Coordination' },
+      { href: '/services?cat=daily#daily',         label: 'Daily Living' },
+      { href: '/services?cat=accommodation#accommodation', label: 'Accommodation' },
+      { href: '/services?cat=community#community',     label: 'Community' },
+      { href: '/services?cat=therapeutic#therapeutic',   label: 'Therapeutic' },
+      { href: '/services?cat=coordination#coordination',  label: 'Coordination' },
     ],
   },
   { href: '/ndis',     label: 'NDIS' },

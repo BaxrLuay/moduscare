@@ -12,11 +12,11 @@ const STEPS = [
 ]
 
 const CATEGORY_LINKS = [
-  { href: '/services#daily',         icon: 'daily',        label: 'Daily Living',   count: 7 },
-  { href: '/services#accommodation', icon: 'sil',          label: 'Accommodation',  count: 2 },
-  { href: '/services#community',     icon: 'community',    label: 'Community',      count: 4 },
-  { href: '/services#therapeutic',   icon: 'allied',       label: 'Therapeutic',    count: 3 },
-  { href: '/services#coordination',  icon: 'coordination', label: 'Coordination',   count: 2 },
+  { href: '/services?cat=daily#daily',         icon: 'daily',        label: 'Daily Living',   count: 7 },
+  { href: '/services?cat=accommodation#accommodation', icon: 'sil',          label: 'Accommodation',  count: 2 },
+  { href: '/services?cat=community#community',     icon: 'community',    label: 'Community',      count: 4 },
+  { href: '/services?cat=therapeutic#therapeutic',   icon: 'allied',       label: 'Therapeutic',    count: 3 },
+  { href: '/services?cat=coordination#coordination',  icon: 'coordination', label: 'Coordination',   count: 2 },
 ]
 
 const FEATURED_SERVICES = [
@@ -26,7 +26,7 @@ const FEATURED_SERVICES = [
     img: '/brand_assets/people_with_backgrounds/cream background.jpg',
     imgAlt: 'Modus Care participant living independently with support worker',
     cta: 'Explore SIL',
-    href: '/services#accommodation',
+    href: '/services?cat=accommodation#accommodation',
     flip: false,
   },
   {
@@ -35,7 +35,7 @@ const FEATURED_SERVICES = [
     img: '/brand_assets/people_with_backgrounds/yellow background.jpg',
     imgAlt: 'Support worker helping participant build daily living skills',
     cta: 'Daily living support',
-    href: '/services#daily',
+    href: '/services?cat=daily#daily',
     flip: true,
   },
   {
@@ -44,7 +44,7 @@ const FEATURED_SERVICES = [
     img: '/brand_assets/people_with_backgrounds/pink background.jpg',
     imgAlt: 'Participant engaging in community activities with Modus Care support',
     cta: 'Get involved',
-    href: '/services#community',
+    href: '/services?cat=community#community',
     flip: false,
   },
 ]

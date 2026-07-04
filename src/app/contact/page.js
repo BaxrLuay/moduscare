@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import Tabs from '@/components/Tabs'
 import Icon from '@/components/Icon'
 import { GeneralEnquiryForm, ReferralForm, SILRequestForm, CallbackForm, FeedbackForm, ComplaintForm } from '@/components/ContactForm'
@@ -85,7 +86,9 @@ export default function ContactPage() {
               Choose the form that fits, and we'll route it to the right person.
             </p>
           </div>
-          <Tabs tabs={formTabs} />
+          <Suspense fallback={null}>
+            <Tabs tabs={formTabs} paramKey="form" />
+          </Suspense>
         </div>
       </section>
 

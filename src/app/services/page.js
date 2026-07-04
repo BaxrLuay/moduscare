@@ -1,6 +1,7 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import Icon from '@/components/Icon'
 
 const SERVICES = [
@@ -95,29 +96,34 @@ function Spotlight({ svc }) {
   )
 }
 
-export default function ServicesPage() {
+function ServicesContent() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [expandedId, setExpandedId] = useState(null)
+  const searchParams = useSearchParams()
+  const catParam = searchParams.get('cat')
 
-  // Deep links like /services#community pre-select the matching filter,
-  // both on first load and when a category link is clicked on this page.
+  // Deep links pre-select the matching filter. ?cat= is the reliable signal
+  // across client-side navigations (pushState does not fire hashchange);
+  // the #hash is kept as a fallback for direct loads and old links.
   useEffect(() => {
-    const applyHash = () => {
-      const h = window.location.hash.slice(1)
-      if (CATEGORIES.some(c => c.id === h)) {
-        setActiveCategory(h)
+    const apply = (key) => {
+      if (CATEGORIES.some(c => c.id === key)) {
+        setActiveCategory(key)
         setExpandedId(null)
       }
     }
-    applyHash()
-    window.addEventListener('hashchange', applyHash)
-    return () => window.removeEventListener('hashchange', applyHash)
-  }, [])
+    if (catParam) apply(catParam)
+    else if (window.location.hash) apply(window.location.hash.slice(1))
+
+    const onHash = () => apply(window.location.hash.slice(1))
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [catParam])
 
   const selectCategory = (id) => {
     setActiveCategory(id)
     setExpandedId(null)
-    const url = id === 'all' ? window.location.pathname : `#${id}`
+    const url = id === 'all' ? window.location.pathname : `?cat=${id}`
     window.history.replaceState(null, '', url)
   }
 
@@ -240,5 +246,13 @@ export default function ServicesPage() {
         </div>
       </section>
     </>
+  )
+}
+
+export default function ServicesPage() {
+  return (
+    <Suspense fallback={null}>
+      <ServicesContent />
+    </Suspense>
   )
 }

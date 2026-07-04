@@ -11,11 +11,11 @@ const MC = {
 }
 
 const SERVICE_LINKS = [
-  ['/services#daily',         'Daily Living Support'],
-  ['/services#accommodation', 'SIL & Accommodation'],
-  ['/services#community',     'Community Access'],
-  ['/services#coordination',  'Support Coordination'],
-  ['/services#therapeutic',   'Therapeutic Supports'],
+  ['/services?cat=daily#daily',         'Daily Living Support'],
+  ['/services?cat=accommodation#accommodation', 'SIL & Accommodation'],
+  ['/services?cat=community#community',     'Community Access'],
+  ['/services?cat=coordination#coordination',  'Support Coordination'],
+  ['/services?cat=therapeutic#therapeutic',   'Therapeutic Supports'],
 ]
 
 const QUICK_LINKS = [
@@ -23,7 +23,7 @@ const QUICK_LINKS = [
   ['/ndis',            'NDIS Information'],
   ['/contact',         'Contact Us'],
   ['/careers',         'Careers'],
-  ['/contact#referral','Make a Referral'],
+  ['/contact?form=referral#referral','Make a Referral'],
 ]
 
 const SOCIALS = [

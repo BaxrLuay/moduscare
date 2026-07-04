@@ -1,24 +1,31 @@
 'use client'
 import { useEffect, useId, useRef, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 
-// tabs: [{ label, content, hash? }] — when a tab has a hash, visiting or
-// navigating to #that-hash selects it automatically (deep-linkable tabs).
-export default function Tabs({ tabs, defaultTab = 0 }) {
+// tabs: [{ label, content, hash? }]
+// A tab with a hash is deep-linkable two ways:
+//   ?<paramKey>=<hash>  — reliable across client-side navigations
+//   #<hash>             — works on full page loads and native anchor jumps
+// Callers using paramKey/hash must wrap <Tabs> in <Suspense>.
+export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
   const [active, setActive] = useState(defaultTab)
   const baseId = useId()
   const tabRefs = useRef([])
+  const searchParams = useSearchParams()
+  const param = searchParams.get(paramKey)
 
   useEffect(() => {
-    const applyHash = () => {
-      const h = window.location.hash.slice(1)
-      if (!h) return
-      const i = tabs.findIndex(t => t.hash === h)
+    const select = (key) => {
+      const i = tabs.findIndex(t => t.hash === key)
       if (i >= 0) setActive(i)
     }
-    applyHash()
-    window.addEventListener('hashchange', applyHash)
-    return () => window.removeEventListener('hashchange', applyHash)
-  }, [tabs])
+    if (param) select(param)
+    else if (window.location.hash) select(window.location.hash.slice(1))
+
+    const onHash = () => select(window.location.hash.slice(1))
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [param, tabs])
 
   const onKeyDown = (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
