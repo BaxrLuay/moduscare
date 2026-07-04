@@ -259,7 +259,7 @@ export default function NDISPage() {
             </p>
           </ScrollReveal>
 
-          <div className="split" style={{ alignItems: 'start', gridTemplateColumns: '1.1fr .9fr' }}>
+          <div className="split split--uneven" style={{ alignItems: 'start' }}>
             <div>
               <div className="table-scroll">
                 <table className="price-table">

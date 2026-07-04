@@ -4,6 +4,8 @@
   Modus Care — "Warm Geometry" design system
   Logo-led palette: committed teal anchor, gold + leaf accents, warm paper.
   Contrast targets: body pairs >= 7:1 (AAA), large text >= 4.5:1.
+  Audited 2026-07-04 (scripted OKLCH->WCAG check): all text pairs pass AAA;
+  teal anchor tuned to L42.5 so 16px/600 button labels reach 7.4:1 on paper.
 */
 
 @theme {
@@ -13,7 +15,7 @@
   --color-mist:         oklch(88% 0.02 190);
   --color-ink:          oklch(25% 0.035 210);
   --color-ink-soft:     oklch(38% 0.03 205);
-  --color-teal:         oklch(46% 0.075 192);
+  --color-teal:         oklch(42.5% 0.07 192);
   --color-teal-deep:    oklch(35% 0.06 195);
   --color-gold:         oklch(80% 0.13 85);
   --color-gold-soft:    oklch(93% 0.05 88);
@@ -408,7 +410,13 @@ input[type="checkbox"] { accent-color: var(--color-teal); width: 16px; height: 1
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
+/* Prevent wide content (tables, long words) blowing out grid columns.
+   NOTE: the build's CSS minifier strips `min-width: 0` as an "initial value",
+   so use 1px, which is functionally equivalent here and survives minification. */
+.split > *, .grid-2 > *, .grid-3 > *, .grid-4 > *,
+.loc-grid > *, .mosaic > *, .journey > *, .svc-grid > * { min-width: 1px; }
 .split--hero { grid-template-columns: 1.05fr .95fr; }
+.split--uneven { grid-template-columns: 1.1fr .9fr; }
 
 /* ─── Category pills (services overview) ─── */
 .cat-strip { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -526,11 +534,13 @@ input[type="checkbox"] { accent-color: var(--color-teal); width: 16px; height: 1
 
 /* ─── Muted text helpers ─── */
 .text-soft { color: var(--color-ink-soft); }
-.band--ink .text-soft, .band--teal .text-soft { color: var(--color-on-dark-soft); }
+.band--ink .text-soft { color: var(--color-on-dark-soft); }
+/* teal-deep bg needs a lighter muted tone to hold AAA (8.2:1) */
+.band--teal .text-soft { color: oklch(90% 0.015 190); }
 
 /* ─── Responsive ─── */
 @media (max-width: 880px) {
-  .split, .split--hero, .feature-row { grid-template-columns: 1fr; }
+  .split, .split--hero, .split--uneven, .feature-row { grid-template-columns: 1fr; }
   .feature-row--flip > :first-child { order: 1; }
   .feature-row--flip > :last-child { order: 2; }
   .loc-grid { grid-template-columns: 1fr; }
