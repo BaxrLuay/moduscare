@@ -1,0 +1,16 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/accessibility/page": "/accessibility",
+  "/api/forms/[form]/route": "/api/forms/[form]",
+  "/careers/page": "/careers",
+  "/contact/page": "/contact",
+  "/favicon.ico/route": "/favicon.ico",
+  "/ndis/page": "/ndis",
+  "/page": "/",
+  "/privacy/page": "/privacy",
+  "/referral/page": "/referral",
+  "/services/page": "/services",
+  "/terms/page": "/terms"
+}

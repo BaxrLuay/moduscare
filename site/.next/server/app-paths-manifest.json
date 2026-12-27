@@ -1,0 +1,16 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/accessibility/page": "app/accessibility/page.js",
+  "/api/forms/[form]/route": "app/api/forms/[form]/route.js",
+  "/careers/page": "app/careers/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/ndis/page": "app/ndis/page.js",
+  "/page": "app/page.js",
+  "/privacy/page": "app/privacy/page.js",
+  "/referral/page": "app/referral/page.js",
+  "/services/page": "app/services/page.js",
+  "/terms/page": "app/terms/page.js"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "moduscare-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Built Modus Care website for cPanel. Made automatically, don't edit.",
+  "scripts": { "start": "node app.js" },
+  "engines": { "node": ">=20.9.0" }
+}
