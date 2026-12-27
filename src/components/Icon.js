@@ -32,8 +32,6 @@ const PATHS = {
   linkedin: (<><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8.2 10.8v6" /><path d="M8.2 7.6v.01" /><path d="M11.8 16.8v-6" /><path d="M11.8 13.4a2.1 2.1 0 0 1 4.2 0v3.4" /></>),
 
   /* ── Services (keyed near SERVICES ids) ── */
-  sil: (<><path d="M4 11.5 12 4.5l8 7" /><path d="M6 10v9.5h12V10" /><path d="M12 16.3s-2.3-1.5-2.9-3a1.65 1.65 0 0 1 2.9-1.5 1.65 1.65 0 0 1 2.9 1.5c-.6 1.5-2.9 3-2.9 3z" /></>),
-  sda: (<><path d="M4 11.5 12 4.5l8 7" /><path d="M6 10v9.5h12V10" /><path d="M9.5 19.5v-5h5v5" /></>),
   coordination: (<><rect x="5.5" y="4.5" width="13" height="16" rx="2" /><path d="M9.5 4.5h5v2.5h-5z" /><path d="M9 12h6M9 15.5h4" /></>),
   community: (<><circle cx="12" cy="6.5" r="2" /><circle cx="6" cy="16.5" r="2" /><circle cx="18" cy="16.5" r="2" /><path d="M10.8 8.2 7 14.8M13.2 8.2l3.8 6.6M8 16.5h8" /></>),
   daily: (<><path d="M4 17h16" /><path d="M7.5 17a4.5 4.5 0 0 1 9 0" /><path d="M12 8V5.5M5.8 10.3 7.6 12M18.2 10.3 16.4 12" /></>),
@@ -48,16 +46,16 @@ const PATHS = {
   family: (<><circle cx="9" cy="7.5" r="2.8" /><circle cx="16.5" cy="9.5" r="2" /><path d="M3.5 19.5c.6-3.4 2.8-5.3 5.5-5.3 2 0 3.7 1 4.6 2.9" /><path d="M13.6 19.5c.4-2.4 1.7-3.7 3.4-3.7s3 1.3 3.4 3.7" /></>),
   group: (<><circle cx="12" cy="5.5" r="1.6" /><circle cx="18.5" cy="12" r="1.6" /><circle cx="12" cy="18.5" r="1.6" /><circle cx="5.5" cy="12" r="1.6" /><circle cx="12" cy="12" r="2.4" /></>),
   transitions: (<><path d="M4.5 9a8 8 0 0 1 13.8-2.6L21 9" /><path d="M21 4.5V9h-4.5" /><path d="M19.5 15a8 8 0 0 1-13.8 2.6L3 15" /><path d="M3 19.5V15h4.5" /></>),
-  behaviour: (<><rect x="3.5" y="4.5" width="17" height="12" rx="3" /><path d="M8.5 16.5v3.5l4-3.5" /><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" /></>),
   'plan-mgmt': (<><path d="M4.5 19.5h15" /><path d="M7.5 19.5v-6M12 19.5V8M16.5 19.5v-9" /></>),
 }
 
-export default function Icon({ name, size = 22, strokeWidth = 1.75, className = '' }) {
+export default function Icon({ name, size = 22, strokeWidth = 1.75, className = '', style }) {
   const glyph = PATHS[name]
   if (!glyph) return null
   return (
     <svg
       className={className}
+      style={style}
       width={size}
       height={size}
       viewBox="0 0 24 24"

@@ -11,20 +11,20 @@ export default function TermsPage() {
     <LegalPage
       title="Terms of Service"
       intro="These terms govern your use of this website. They are written to be read, not buried: if anything is unclear, call us and we will explain it in plain language."
-      updated="4 July 2026"
+      updated="27 December 2026"
     >
       <h2>1. Who these terms cover</h2>
       <p>
         This website is operated by Modus Care (ABN 15 696 570 733) of 16 Mombassa Drive, Wollert VIC
         3750. By using the site you agree to these terms. If you do not agree, please do not use the
-        site; you can always contact us by phone instead on <a href="tel:0450995102">0450 995 102</a>.
+        site; you can always contact us by phone instead on <a href="tel:0450955102">0450 955 102</a>.
       </p>
 
       <h2>2. These terms are not your service agreement</h2>
       <p>
         The disability supports we deliver are governed by an individual <strong>service agreement</strong>{' '}
         made between you (or your nominee) and Modus Care before supports begin, consistent with the
-        National Disability Insurance Scheme Act 2013 (Cth) and the NDIS Practice Standards. If there is
+        National Disability Insurance Scheme Act 2013 (Cth) and the NDIS Code of Conduct. If there is
         any inconsistency between these website terms and your service agreement, the service agreement
         prevails for your supports.
       </p>
@@ -110,7 +110,7 @@ export default function TermsPage() {
 
       <h2>13. Contact</h2>
       <p>
-        Modus Care, 16 Mombassa Drive, Wollert VIC 3750 · <a href="tel:0450995102">0450 995 102</a> ·{' '}
+        Modus Care, 16 Mombassa Drive, Wollert VIC 3750 · <a href="tel:0450955102">0450 955 102</a> ·{' '}
         <a href="mailto:info@moduscare.com.au">info@moduscare.com.au</a>
       </p>
     </LegalPage>

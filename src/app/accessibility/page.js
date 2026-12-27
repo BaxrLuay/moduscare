@@ -11,7 +11,7 @@ export default function AccessibilityPage() {
     <LegalPage
       title="Accessibility"
       intro="Accessibility is our whole reason for existing, so this page is a commitment, not a disclaimer. If any part of this website or our services does not work for you, we want to know, and we will fix it or find you another way in."
-      updated="4 July 2026"
+      updated="27 December 2026"
     >
       <h2>1. Our commitment</h2>
       <p>
@@ -22,7 +22,7 @@ export default function AccessibilityPage() {
       <ul>
         <li>the <strong>Disability Discrimination Act 1992 (Cth)</strong>;</li>
         <li>the <strong>Equal Opportunity Act 2010 (Vic)</strong>;</li>
-        <li>the <strong>NDIS Practice Standards</strong> and <strong>NDIS Code of Conduct</strong>;</li>
+        <li>the <strong>NDIS Code of Conduct</strong>;</li>
         <li>the <strong>Web Content Accessibility Guidelines (WCAG) 2.1</strong>.</li>
       </ul>
 
@@ -45,17 +45,17 @@ export default function AccessibilityPage() {
 
       <h2>4. Known limitations</h2>
       <p>
-        We are honest about gaps while we work on them. Currently: an interactive map of our office is
-        not yet available (the address is provided as text, and we will give you directions personally
-        when you book a visit). If you find anything else, please tell us.
+        We are honest about gaps while we work on them. Currently: there is no embedded map of our
+        office. Our address links to your own maps app instead, and we will give you directions
+        personally when you book a visit. If you find anything else, please tell us.
       </p>
 
       <h2>5. Alternative formats and ways to reach us</h2>
       <p>Everything on this website can be provided another way:</p>
       <ul>
-        <li><strong>Phone</strong>: <a href="tel:0450995102">0450 995 102</a>, Monday to Friday, 9am to 5pm.</li>
+        <li><strong>Phone</strong>: <a href="tel:0450955102">0450 955 102</a>, Monday to Friday, 9am to 5pm.</li>
         <li><strong>Email</strong>: <a href="mailto:info@moduscare.com.au">info@moduscare.com.au</a>.</li>
-        <li><strong>National Relay Service</strong>: if you are d/Deaf or have a hearing or speech impairment, contact us through the NRS on 1300 555 727 (ask for 0450 995 102) or via relayservice.gov.au.</li>
+        <li><strong>National Relay Service</strong>: if you are d/Deaf or have a hearing or speech impairment, contact us through the NRS on 1300 555 727 (ask for 0450 955 102) or via relayservice.gov.au.</li>
         <li><strong>Interpreters</strong>: we can arrange interpreting through TIS National (131 450) at no cost to you, and we welcome Auslan users.</li>
         <li><strong>Documents</strong>: service agreements and key information can be provided in large print, Easy Read, or read aloud with you.</li>
       </ul>

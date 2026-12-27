@@ -1,75 +1,75 @@
 import { Suspense } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
 import Tabs from '@/components/Tabs'
 import Icon from '@/components/Icon'
-import { GeneralEnquiryForm, ReferralForm, SILRequestForm, CallbackForm, FeedbackForm, ComplaintForm } from '@/components/ContactForm'
+import MapLink from '@/components/MapLink'
+import PageHero from '@/components/PageHero'
+import { MC, TEL_HREF, MAIL_HREF } from '@/data/contact'
+import { GeneralEnquiryForm, CallbackForm, FeedbackForm, ComplaintForm } from '@/components/ContactForm'
 
 export const metadata = {
   title: 'Contact Us – Modus Care',
   description: 'Get in touch with Modus Care. Make a referral, book a callback, or send a general enquiry.',
 }
 
-const MC = {
-  phone:   '0450 995 102',
-  email:   'info@moduscare.com.au',
-  address: '16 Mombassa Drive, Wollert VIC 3750',
-}
-
 const CONTACT_METHODS = [
-  { icon: 'phone', title: 'Call us',  sub: 'Mon–Fri 9am–5pm',        value: MC.phone,   href: `tel:${MC.phone.replace(/\s/g, '')}` },
-  { icon: 'mail',  title: 'Email us', sub: 'We reply within 24 hrs', value: MC.email,   href: `mailto:${MC.email}` },
-  { icon: 'pin',   title: 'Visit us', sub: 'By appointment only',    value: MC.address, href: '#location' },
+  { icon: 'phone', title: 'Call us',  sub: 'Mon–Fri, 9am to 5pm',         value: MC.phone, href: TEL_HREF },
+  { icon: 'mail',  title: 'Email us', sub: 'We reply within 1 business day', value: MC.email, href: MAIL_HREF },
+  { icon: 'pin',   title: 'Visit us', sub: 'By appointment only',    value: MC.address, maps: true },
 ]
 
 const OFFICE_DETAILS = [
-  { icon: 'pin',   label: 'Address',      value: MC.address },
-  { icon: 'phone', label: 'Phone',        value: MC.phone },
-  { icon: 'mail',  label: 'Email',        value: MC.email },
-  { icon: 'clock', label: 'Office hours', value: 'Monday – Friday, 9:00am – 5:00pm' },
-  { icon: 'alert', label: 'After hours',  value: 'Support workers available 24/7' },
+  { icon: 'pin',   label: 'Address',      value: MC.address, map: true },
+  { icon: 'phone', label: 'Phone',        value: MC.phone, href: TEL_HREF },
+  { icon: 'mail',  label: 'Email',        value: MC.email, href: MAIL_HREF },
+  { icon: 'clock', label: 'Office hours', value: MC.hours },
+  { icon: 'users', label: 'After hours',  value: 'Support workers available 24/7' },
 ]
 
 export default function ContactPage() {
   const formTabs = [
     { label: 'General enquiry',  hash: 'enquiry',  content: <GeneralEnquiryForm /> },
-    { label: 'Make a referral',  hash: 'referral', content: <ReferralForm /> },
-    { label: 'SIL request',      hash: 'sil',      content: <SILRequestForm /> },
     { label: 'Request callback', hash: 'callback', content: <CallbackForm /> },
   ]
 
   return (
     <>
-      {/* ── Page hero ── */}
-      <section className="band--ink" style={{ paddingBlock: 'clamp(3.5rem, 7vw, 5rem)' }}>
-        <div className="wrap">
-          <p className="kicker" style={{ marginBottom: '.75rem' }}>Get in touch</p>
-          <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 3.5rem)', marginBottom: '1rem', maxWidth: '18ch' }}>
-            We'd love to hear from you
-          </h1>
-          <p className="text-soft" style={{ fontSize: '1.1rem', maxWidth: '56ch', margin: 0, lineHeight: 1.7 }}>
-            Whether you're a new participant, a family member, or a support coordinator, reach out
-            for a free, no-obligation conversation. We're here to help.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumb="Contact"
+        title="We'd love to hear from you"
+        lede="Whether you're a new participant, a family member, or a support coordinator, reach out for a free, no-obligation conversation."
+        tone="lime"
+        image={{
+          src: '/photos/cutouts/grey.png',
+          alt: 'A man laughing with both hands on his cheeks',
+          width: 760, height: 978, cutout: true,
+        }}
+      />
 
       {/* ── Contact methods utility bar ── */}
       <section className="band--tight">
         <div className="wrap">
-          <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', justifyContent: 'space-between', padding: '1.75rem 2rem' }}>
-            {CONTACT_METHODS.map(m => (
-              <a key={m.title} href={m.href} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', minWidth: 240, flex: 1 }}>
-                <span className="svc-tile" style={{ marginBottom: 0, minWidth: 46 }}>
-                  <Icon name={m.icon} size={20} />
-                </span>
-                <span>
-                  <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem' }}>
-                    {m.title}
+          <div className="card contact-bar">
+            {CONTACT_METHODS.map(m => {
+              const inner = (
+                <>
+                  <span className="svc-tile" style={{ marginBottom: 0, minWidth: 46 }}>
+                    <Icon name={m.icon} size={20} />
                   </span>
-                  <span className="text-soft" style={{ display: 'block', fontSize: '.8rem', marginBottom: '.2rem' }}>{m.sub}</span>
-                  <span style={{ display: 'block', fontWeight: 600, fontSize: '.92rem', color: 'var(--color-teal-deep)' }}>{m.value}</span>
-                </span>
-              </a>
-            ))}
+                  <span>
+                    <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem' }}>
+                      {m.title}
+                    </span>
+                    <span className="text-soft" style={{ display: 'block', fontSize: '.85rem', marginBottom: '.2rem' }}>{m.sub}</span>
+                    <span style={{ display: 'block', fontWeight: 600, fontSize: '.92rem', color: 'var(--color-teal-deep)' }}>{m.value}</span>
+                  </span>
+                </>
+              )
+              return m.maps
+                ? <MapLink key={m.title} address={m.value} className="contact-method">{inner}</MapLink>
+                : <a key={m.title} href={m.href} className="contact-method">{inner}</a>
+            })}
           </div>
         </div>
       </section>
@@ -77,13 +77,14 @@ export default function ContactPage() {
       {/* ── Forms ── */}
       <section className="band" style={{ paddingTop: '2rem' }}>
         <div className="wrap" style={{ maxWidth: 860 }}>
-          {['enquiry', 'referral', 'sil', 'callback'].map(id => (
+          {['enquiry', 'callback'].map(id => (
             <span key={id} id={id} aria-hidden="true" />
           ))}
           <div style={{ marginBottom: '2rem' }}>
             <h2 style={{ marginBottom: '.5rem' }}>Send us a message</h2>
             <p className="text-soft" style={{ maxWidth: '52ch', margin: 0 }}>
-              Choose the form that fits, and we'll route it to the right person.
+              Ask us anything, or pick a time for a call. Referring someone, or yourself?{' '}
+              <Link href="/referral" className="text-link">Use the referral form</Link>.
             </p>
           </div>
           <Suspense fallback={null}>
@@ -113,8 +114,9 @@ export default function ContactPage() {
               <div style={{ marginTop: '1.5rem', padding: '1.25rem', background: 'var(--color-surface)', borderRadius: 14, border: '1px solid var(--color-mist)' }}>
                 <p style={{ fontSize: '.87rem', lineHeight: 1.7, margin: 0 }} className="text-soft">
                   <strong style={{ color: 'var(--color-ink)' }}>External complaints:</strong> You can also contact the{' '}
-                  <strong style={{ color: 'var(--color-ink)' }}>NDIS Quality and Safeguards Commission</strong> on
-                  1800 035 544 or visit ndiscommission.gov.au.
+                  <strong style={{ color: 'var(--color-ink)' }}>NDIS Quality and Safeguards Commission</strong> on{' '}
+                  <a href="tel:1800035544" className="text-link">1800 035 544</a> or visit{' '}
+                  <a href="https://www.ndiscommission.gov.au" className="text-link">ndiscommission.gov.au</a>.
                 </p>
               </div>
             </div>
@@ -130,40 +132,47 @@ export default function ContactPage() {
               <h2 style={{ marginBottom: '1.5rem' }}>
                 Visit us in <span style={{ color: 'var(--color-teal)' }}>Wollert, VIC</span>
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <dl className="office-list">
                 {OFFICE_DETAILS.map(item => (
-                  <div key={item.label} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                    <span style={{
-                      width: 40, height: 40, minWidth: 40, borderRadius: 12,
-                      border: '1.5px solid var(--color-teal)', color: 'var(--color-teal-deep)',
-                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                    }}>
+                  <div key={item.label} className="office-item">
+                    <span className="office-icon" aria-hidden="true">
                       <Icon name={item.icon} size={18} />
                     </span>
                     <div>
-                      <div className="text-soft" style={{ fontSize: '.78rem', textTransform: 'uppercase', letterSpacing: '.08em', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
-                        {item.label}
-                      </div>
-                      <div style={{ fontSize: '.95rem', marginTop: '.15rem' }}>{item.value}</div>
+                      <dt className="office-label">{item.label}</dt>
+                      <dd>
+                        {item.map
+                          ? <MapLink address={item.value} className="text-link" />
+                          : item.href
+                            ? <a href={item.href} className="text-link">{item.value}</a>
+                            : item.value}
+                      </dd>
                     </div>
                   </div>
                 ))}
+              </dl>
+            </div>
+            <figure className="visit-card">
+              <div className="arch visit-photo">
+                <Image
+                  src="/photos/suburb-aerial-hd.jpg"
+                  alt="Aerial view of tree-lined suburban streets and rooftops"
+                  width={1800}
+                  height={2400}
+                  quality={85}
+                  sizes="(max-width: 880px) 90vw, 480px"
+                />
               </div>
-            </div>
-            <div style={{
-              minHeight: 340, borderRadius: '180px 180px 22px 22px',
-              background: 'var(--color-cloud)',
-              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-              gap: '.75rem', padding: '2rem', textAlign: 'center',
-            }}>
-              <Icon name="pin" size={34} className="text-soft" />
-              <p style={{ fontFamily: 'var(--font-display)', fontWeight: 600, margin: 0 }}>
-                {MC.address}
-              </p>
-              <p className="text-soft" style={{ fontSize: '.85rem', margin: 0 }}>
-                Map coming soon. Directions provided when you book a visit.
-              </p>
-            </div>
+              <figcaption className="visit-caption">
+                <Icon name="pin" size={20} />
+                <span>
+                  <MapLink address={MC.address} className="text-link" />
+                  <span className="text-soft" style={{ display: 'block', fontSize: '.9rem', marginTop: '.2rem' }}>
+                    Visits are by appointment. The address opens directions in your maps app.
+                  </span>
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

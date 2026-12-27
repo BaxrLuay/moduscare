@@ -7,6 +7,8 @@ import { useSearchParams } from 'next/navigation'
 //   ?<paramKey>=<hash>  — reliable across client-side navigations
 //   #<hash>             — works on full page loads and native anchor jumps
 // Callers using paramKey/hash must wrap <Tabs> in <Suspense>.
+// Every panel stays mounted (hidden when inactive), so half-filled forms
+// survive a tab switch and each tab's aria-controls points at a real panel.
 export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
   const [active, setActive] = useState(defaultTab)
   const baseId = useId()
@@ -41,10 +43,15 @@ export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
   }
 
   const onKeyDown = (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    const last = tabs.length - 1
+    const next = {
+      ArrowRight: active === last ? 0 : active + 1,
+      ArrowLeft:  active === 0 ? last : active - 1,
+      Home: 0,
+      End: last,
+    }[e.key]
+    if (next === undefined) return
     e.preventDefault()
-    const dir = e.key === 'ArrowRight' ? 1 : -1
-    const next = (active + dir + tabs.length) % tabs.length
     choose(next)
     tabRefs.current[next]?.focus()
   }
@@ -55,6 +62,7 @@ export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
         {tabs.map((tab, i) => (
           <button
             key={i}
+            type="button"
             ref={el => { tabRefs.current[i] = el }}
             className="tab-btn"
             role="tab"
@@ -69,13 +77,17 @@ export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
           </button>
         ))}
       </div>
-      <div
-        role="tabpanel"
-        id={`${baseId}-panel-${active}`}
-        aria-labelledby={`${baseId}-tab-${active}`}
-      >
-        {tabs[active]?.content}
-      </div>
+      {tabs.map((tab, i) => (
+        <div
+          key={i}
+          role="tabpanel"
+          id={`${baseId}-panel-${i}`}
+          aria-labelledby={`${baseId}-tab-${i}`}
+          hidden={active !== i}
+        >
+          {tab.content}
+        </div>
+      ))}
     </div>
   )
 }
