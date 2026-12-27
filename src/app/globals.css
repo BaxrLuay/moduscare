@@ -1064,6 +1064,9 @@ button.planner-day:hover .planner-tick { background: var(--color-sun); }
 /* The footer's wave overlaps the last section; give that section the wave's
    height back (in its own colour) so its bottom spacing is unchanged. */
 main > :last-child { border-bottom: var(--wave-h) solid transparent; }
+/* Stretch gradients under those transparent borders too. Otherwise they repeat
+   there and leave a visible line above the wave. */
+main > .wave-top, main > :last-child { background-origin: border-box; }
 .wave-top {
   --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 150 52, 300 46, 470 26 C 640 6, 780 16, 960 36 C 1140 56, 1290 52, 1440 22 V60 H0 Z'/%3E%3C/svg%3E");
   position: relative;
