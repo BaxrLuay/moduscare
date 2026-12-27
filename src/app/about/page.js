@@ -4,6 +4,7 @@ import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 import Counter from '@/components/Counter'
 import Icon from '@/components/Icon'
+import CutOut from '@/components/CutOut'
 import PageHero from '@/components/PageHero'
 import { SERVICES } from '@/data/services'
 
@@ -42,9 +43,9 @@ export default function AboutPage() {
         lede="An NDIS provider built on a simple belief: genuine care, real relationships, and deep respect for each person's goals are what great support is made of."
         tone="coral"
         image={{
-          src: '/photos/cutouts/red.png',
+          src: '/photos/cutouts/man-dark-glasses.webp',
           alt: 'A man in dark glasses and an orange polo, chin resting on his hand',
-          width: 760, height: 999, cutout: true,
+          width: 836, height: 1100, blob: 'b', tone: 'sky', crop: true,
         }}
       />
 
@@ -53,20 +54,14 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="split">
             <ScrollReveal>
-              <div className="art art--photo" style={{ '--tone': 'var(--color-lime)', marginLeft: 0 }}>
-                <div className="art-blob" />
-                <Doodle kind="sparkle" color="var(--color-gold)" size={38} twinkle depth={14} style={{ right: '2%', top: '4%' }} />
-                <Doodle kind="squiggle" color="var(--color-coral)" size={100} depth={-12} spin={-10} style={{ left: '-4%', bottom: '12%' }} />
-                <div className="art-photo">
-                  <Image
-                    src="/brand_assets/people_with_backgrounds/green background.jpg"
-                    alt="A smiling young man in glasses and a yellow jumper"
-                    width={560}
-                    height={840}
-                    sizes="(max-width: 880px) 80vw, 420px"
-                  />
-                </div>
-              </div>
+              <CutOut
+                src="/photos/cutouts/man-clear-glasses.webp"
+                alt="A smiling young man in glasses and a yellow jumper"
+                width={896} height={1100} tone="lime" blob="c" crop className="cutout--section"
+              >
+                <Doodle kind="sparkle" color="var(--color-gold)" size={38} twinkle depth={14} style={{ right: '4%', top: '6%' }} />
+                <Doodle kind="squiggle" color="var(--color-coral)" size={100} depth={-12} spin={-10} style={{ left: '-4%', top: '18%' }} />
+              </CutOut>
             </ScrollReveal>
             <ScrollReveal delay={120}>
               <h2 style={{ marginBottom: '1.25rem' }}>
@@ -208,7 +203,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="cta-person">
-                <Image src="/photos/cutouts/cream.png" alt="" width={740} height={1000} sizes="300px" />
+                <Image src="/photos/cutouts/man-chin-fists.webp" alt="" width={817} height={1100} sizes="300px" />
               </div>
             </div>
           </ScrollReveal>

@@ -46,14 +46,14 @@ Service-area colours are fixed everywhere: daily living = sun, community = lime,
 
 ## Shape language (signature)
 
-1. **Comic panel + cut-out** (`.hero-panel`, home hero): an outlined, tilted panel in a bright colour (`tone-*`), offset shadow in `--accent`. The cut-out is cropped by the panel's sides and foot but pops out of the top. The cream cut-out has gaps in the shirt, so only use it on sun.
-2. **Porthole** (`.porthole`, inner-page heroes): a round frame with a white and ink rim that hangs off the hero panel's bottom edge. Cut-outs pop out of the top of the circle; photos sit inside it.
-3. **Photo on blob** (`.art--photo`, `.art-photo`): a real photo in a white-bordered arch, offset over a colour arch behind it.
+1. **Free-standing cut-outs** (`CutOut`, `.cutout`): people stand in front of a soft paint blob (`blob` a, b or c; coloured by `tone`) with white squiggles, no frame or outline. In heroes the next curve hides their lower edge. Use `crop` when the arms run off the sides of the photo: the lower half is trimmed to the blob.
+2. **Home hero group** (`.hero-people`): three cut-outs side by side, overlapping like a group photo, under centred words.
+3. **Cut-out in a section** (`.cutout--section`): the same person-on-blob style beside text (About story, NDIS audiences, Careers culture).
 4. **Doodles** (`Doodle` component): squiggle, loop, zigzag, star, sparkle, heart, dots. Hand-drawn, in brand colours, around photos and headings. Props: `depth` (pointer drift in px), `spin`, `twinkle`, `float`. Background doodles sit behind content and are hidden on phones (<=640px).
 5. **Wave dividers** (`.wave-top`, `.wave-top--flip`): the lower section's own top edge is masked into a curve and pulled up by `--wave-h`, so whatever section sits above shows through the curve. The colours always match, with no extra element to keep in sync. `main > :last-child` gets a transparent `--wave-h` bottom border so content clears the footer wave.
-6. **Comic-panel cards** (`.why-card`, `.photo-panel`, `.loc-panel`, `.planner-board`): 2.5px ink outline, slightly uneven corner radii, a solid offset shadow in an accent colour, and a slight tilt on the small ones. Stat numbers get a scribble underline in the accent. No coloured top strips.
+6. **Comic-panel cards** (`.why-card`, `.loc-panel`, `.planner-board`): 2.5px ink outline, uneven corner radii and a solid offset shadow. For cards and tools only, **never around people** (owner, 28 December 2026: no panels or circles around people).
 7. **Journey path** (`.journey`, `JourneyProgress`): numbered steps along a curved line that fills with teal as you scroll; each step turns sun-yellow and tilts when reached. Vertical filling rule on mobile.
-8. Arch masks (`.arch`, `.arch--low`) remain for photos inside content (services detail panels, contact, location card).
+8. Scene photos are plain rounded rectangles (`.photo-round`, `.photo-panel`), with no outline, tilt or arch.
 
 ## Iconography
 
@@ -64,14 +64,14 @@ Custom inline SVG set in `src/components/Icon.js` (~43 glyphs): 24px grid, strok
 - Bands: `.band` (+ `--tight`, `--cloud`, `--ink`, `--teal` gradient, `--lime`, `--sun`, `--soft-sun`, `--soft-coral`).
 - Buttons: `.btn` (teal-deep pill), `.btn--gold` (sun), `.btn--quiet` (2px ink outline), `.btn--ondark`, `.btn--sm`. **Hover: every button flips to lime with ink text and hops up 3px with a soft shadow**; arrow icons nudge right. Quiet buttons fill with sun.
 - Cards: `.card` (surface, mist border, r18). Add `.card--lift` when the card holds an action: it lifts 6px and warms to sun-soft with a gold border.
-- `.area-index` / `.area-row` (home): numbered, ruled list of the service areas from `SERVICE_AREAS`: number, colour chip, name, blurb, count, arrow. A stack of three tilted `.photo-panel`s sits beside it.
+- `.area-index` / `.area-row` (home): numbered, ruled list of the service areas from `SERVICE_AREAS`: number, colour chip, name, blurb, count, arrow. A stack of three rounded `.photo-panel`s sits beside it.
 - `.why-card`: stat or value card. On the home page four of them form the 2x2 `.stat-grid`.
 - `.mosaic` tiles cycle sun / lime / coral / sky tints and lift on hover.
 - `ReviewCarousel`: one review at a time on the lime band, gliding sideways every 7s. WAI-ARIA carousel: visible pause button, stops on hover or focus, inactive slides are `inert`, live region only when not rotating.
 - `.loc-panel` (home): one wide panel, photo on one side, a dashed-rule list of states on the other.
 - `BudgetCalculator` (`.planner`, /ndis#calculator): a "plan your week" board. Support chips (radio group), a Mon-Sun strip with a bar and stepper per day (typed quarter hours allowed), night toggles for sleepovers, public holiday hours per year, and a `.receipt` with line items and weekly, monthly and yearly totals. Bar colours: weekday sky, Saturday sun, Sunday coral, public holiday lime. Below 760px each day becomes a row. Totals are announced through one `role="status"` line.
 - `.cta-panel`: rounded teal gradient panel with a cut-out person breaking out of the top.
-- Page hero: `PageHero` (`tone`: sun, lime, coral, sky, teal). An inset, outlined panel in the pale tone with an offset shadow in the full tone; breadcrumb (`.crumbs`) above the h1; optional `image` ({ src, alt, width, height, cutout, position }) shown in a porthole. `flip` puts the porthole on the left (NDIS, Careers). `compact` for legal pages.
+- Page hero: `PageHero` (`tone`: sun, lime, coral, sky, teal). A full-width wash of the tone with a curved foot; breadcrumb (`.crumbs`) above the h1; optional `image` takes `CutOut` props. `flip` puts the person on the left.
 - Lists of ticks: `CheckList` (real `<ul>`).
 - Layout: `.wrap` (1160px), `.split` (+`--care`, `--reviews`), `.area-layout`, `.stat-grid`, `.intro-center`, `.svc-grid` + `.svc-spot` (inline expanding panel; modals are banned).
 - Forms: `FormKit` (`Field`, `CheckGroup`, `FormShell`). 16px inputs, hints via `aria-describedby`, `:user-invalid` alert border, autocomplete. In-place `.form-done` confirmation; `.form-error` shows the phone number. Submissions go through `src/lib/submitForm.js` to the `/api/forms/[form]` route, which emails the team.
@@ -79,7 +79,7 @@ Custom inline SVG set in `src/components/Icon.js` (~43 glyphs): 24px grid, strok
 - Tabs (`.tab-list`/`.tab-btn`, Tabs.js) and Accordion as before.
 - No toasts: nothing auto-dismisses or times out. The only self-moving content (reviews) has a pause button.
 - Nav: a floating comic-panel bar inset from the edges (sun offset shadow). The current page gets a hand-drawn yellow scribble. Round lime call button beside "Get started". Services opens a full-width panel of area tiles. At <=1080px a "Menu" pill opens a full sheet, rendered outside `<header>`.
-- Home order: poster hero, service index, journey, reviews, why us (text + stats), NDIS band, locations, CTA. This structure is deliberate; don't move reviews back under the hero or return to half-text, half-cut-out heroes.
+- Home order: poster hero, service index, journey, reviews, why us (text + stats), NDIS band, locations, CTA. This structure is deliberate; don't move reviews back under the hero, and keep the home hero centred.
 - Touch targets: 44px minimum on every control (WCAG 2.5.5 AAA).
 - Grid children get `min-width: 1px` (NOT `0`: the minifier strips it).
 
@@ -104,7 +104,7 @@ Every photo is vetted against the content rules:
 - Nothing in the background: no posters, screens, figures, religious symbols.
 - If a photo is in doubt, leave it out.
 
-The brand portraits "yellow background" and "pink background" are retired (poses read as dancing). "green background" is used only as a photo, not a cut-out (its cut-out edge failed).
+The brand portraits "yellow background" and "pink background" are retired (poses read as dancing). The cut-outs in `public/photos/cutouts/man-*.webp` were made from the originals on 28 December 2026 with rembg (birefnet-general-lite), and replace the older PNGs there.
 
 **Cut-outs** (`public/photos/cutouts/*.png`) are made from the brand portraits with rembg (`isnet-general-use`), then edge-eroded 1px: `cream`, `grey`, `red`, `white`.
 

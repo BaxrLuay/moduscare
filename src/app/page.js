@@ -4,6 +4,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 import Counter from '@/components/Counter'
 import Icon from '@/components/Icon'
 import CheckList from '@/components/CheckList'
+import CutOut from '@/components/CutOut'
 import Doodle from '@/components/Doodle'
 import ReviewCarousel from '@/components/ReviewCarousel'
 import JourneyProgress from '@/components/JourneyProgress'
@@ -18,9 +19,9 @@ const STEPS = [
 ]
 
 const AREA_PHOTOS = [
-  { src: '/photos/cooking-at-home-hd.jpg',    alt: 'A man chopping vegetables in a bright kitchen',                       accent: 'var(--color-sun)' },
-  { src: '/photos/together-outdoors-hd.jpg',  alt: 'A young man and an older man sharing a laugh outdoors, foreheads together', accent: 'var(--color-coral)' },
-  { src: '/photos/laughing-outside-hd.jpg',   alt: 'Two men laughing together outside on a sunny day',                     accent: 'var(--color-lime-deep)' },
+  { src: '/photos/cooking-at-home-hd.jpg',    alt: 'A man chopping vegetables in a bright kitchen' },
+  { src: '/photos/together-outdoors-hd.jpg',  alt: 'A young man and an older man sharing a laugh outdoors, foreheads together' },
+  { src: '/photos/laughing-outside-hd.jpg',   alt: 'Two men laughing together outside on a sunny day' },
 ]
 
 const REVIEWS = [
@@ -41,11 +42,10 @@ const REVIEWS = [
   },
 ]
 
-// The cream cut-out has gaps in the shirt, so it only works on the sun panel.
 const HERO_PEOPLE = [
-  { src: '/photos/cutouts/white.png', alt: 'A grinning man in a blue hoodie pointing towards you',     width: 528, height: 1000, tone: 'coral', accent: 'var(--color-teal-deep)' },
-  { src: '/photos/cutouts/cream.png', alt: 'A man laughing with his fists tucked under his chin',      width: 740, height: 1000, tone: 'sun',   accent: 'var(--color-coral)' },
-  { src: '/photos/cutouts/grey.png',  alt: 'A man laughing with both hands on his cheeks',             width: 760, height: 978,  tone: 'sky',   accent: 'var(--color-lime-deep)' },
+  { src: '/photos/cutouts/man-wheelchair.webp', alt: 'A young man in a blue shirt laughing as he sits in his wheelchair', width: 1073, height: 1100, tone: 'coral', blob: 'b' },
+  { src: '/photos/cutouts/man-chin-fists.webp', alt: 'A man laughing with his fists tucked under his chin',                width: 817,  height: 1100, tone: 'sky',   blob: 'a' },
+  { src: '/photos/cutouts/man-pointing.webp',   alt: 'A grinning man in a blue hoodie pointing towards you',               width: 582,  height: 1100, tone: 'sun',   blob: 'c' },
 ]
 
 const STATS = [
@@ -69,12 +69,12 @@ const NDIS_CATEGORIES = [
 export default function Home() {
   return (
     <>
-      {/* ── Hero: a centred poster over three comic panels ── */}
+      {/* ── Hero: centred words over a row of cut-out people ── */}
       <section className="hero-home">
         <Doodle kind="sparkle" color="var(--color-gold)" size={38} twinkle depth={10} style={{ left: '7%', top: '9%' }} className="doodle--wide" />
         <Doodle kind="squiggle" color="var(--color-lime-deep)" size={120} depth={-12} spin={-12} style={{ left: '4%', top: '34%' }} />
         <Doodle kind="heart" color="var(--color-coral)" size={44} float depth={18} spin={14} style={{ right: '8%', top: '12%' }} className="doodle--wide" />
-        <Doodle kind="loop" color="var(--color-sky)" size={130} depth={-14} spin={-8} style={{ right: '4%', top: '35%' }} />
+        <Doodle kind="loop" color="var(--color-sky)" size={130} depth={-14} spin={-8} style={{ right: '4%', top: '35%' }} className="doodle--wide" />
         <div className="wrap">
           <h1 className="hero-enter d1">
             Support that puts <span className="hero-mark">you first</span>
@@ -87,20 +87,14 @@ export default function Home() {
             <Link href="/contact" className="btn">Talk to us <Icon name="arrow" size={18} /></Link>
             <Link href="/services" className="btn btn--quiet">Explore services</Link>
           </div>
-          <div className="hero-panels hero-enter d4">
-            {HERO_PEOPLE.map(p => (
-              <div key={p.src} className={`hero-panel tone-${p.tone}`} style={{ '--accent': p.accent }}>
-                <div className="hero-panel-view">
-                  <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(max-width: 640px) 32vw, 340px" quality={85} preload />
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="hero-trust hero-enter d4">
+          <p className="hero-trust hero-enter d3">
             <span><Icon name="check" size={18} strokeWidth={2.5} /> Plan-managed and self-managed</span>
             <span><Icon name="phone" size={18} /> <a href={TEL_HREF} className="text-link">{MC.phone}</a></span>
             <span><Icon name="calendar" size={18} /> 7 days a week</span>
           </p>
+          <div className="hero-people hero-enter d4">
+            {HERO_PEOPLE.map(p => <CutOut key={p.src} {...p} sizes="(max-width: 640px) 36vw, 380px" preload />)}
+          </div>
         </div>
       </section>
 
@@ -142,7 +136,7 @@ export default function Home() {
 
             <ScrollReveal pop className="photo-stack">
               {AREA_PHOTOS.map(photo => (
-                <div key={photo.src} className="photo-panel" style={{ '--accent': photo.accent }}>
+                <div key={photo.src} className="photo-panel">
                   <Image src={photo.src} alt={photo.alt} width={2400} height={1600} quality={85} sizes="(max-width: 880px) 40vw, 340px" />
                 </div>
               ))}
@@ -358,10 +352,10 @@ export default function Home() {
               </div>
               <div className="cta-person">
                 <Image
-                  src="/photos/cutouts/red.png"
+                  src="/photos/cutouts/man-pointing.webp"
                   alt=""
-                  width={760}
-                  height={999}
+                  width={582}
+                  height={1100}
                   sizes="300px"
                 />
               </div>

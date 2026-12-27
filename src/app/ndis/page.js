@@ -1,12 +1,12 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import ScrollReveal from '@/components/ScrollReveal'
 import Tabs from '@/components/Tabs'
 import Accordion from '@/components/Accordion'
 import BudgetCalculator from '@/components/BudgetCalculator'
 import Icon from '@/components/Icon'
 import CheckList from '@/components/CheckList'
+import CutOut from '@/components/CutOut'
 import PageHero from '@/components/PageHero'
 import { PRICING_ROWS, PRICE_GUIDE_YEAR, PRICE_GUIDE_FROM } from '@/data/pricing'
 
@@ -79,29 +79,21 @@ const participantContent = (
         ]} gap=".75rem" fontSize=".92rem" style={{ marginBottom: '2rem' }} />
       <Link href="/contact" className="btn">Get started</Link>
     </div>
-    <div className="arch--low" style={{ aspectRatio: '10 / 7.5' }}>
-      <Image
-        src="/brand_assets/people_with_backgrounds/cream background.jpg"
-        alt="A man laughing with his fists tucked under his chin"
-        width={520}
-        height={380}
-        style={{ objectPosition: 'center 18%' }}
-      />
-    </div>
+    <CutOut
+      src="/photos/cutouts/man-chin-fists.webp"
+      alt="A man laughing with his fists tucked under his chin"
+      width={817} height={1100} tone="sky" blob="c" crop className="cutout--section"
+    />
   </div>
 )
 
 const coordinatorContent = (
   <div className="split">
-    <div className="arch--low" style={{ aspectRatio: '10 / 7.5' }}>
-      <Image
-        src="/brand_assets/people_with_backgrounds/grey background.jpg"
-        alt="A man laughing with both hands on his cheeks"
-        width={520}
-        height={380}
-        style={{ objectPosition: 'center 18%' }}
-      />
-    </div>
+    <CutOut
+      src="/photos/cutouts/man-delighted.webp"
+      alt="A man laughing with both hands on his cheeks"
+      width={855} height={1100} tone="coral" blob="a" crop className="cutout--section"
+    />
     <div>
       <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>For support coordinators</h3>
       <p className="text-soft" style={{ lineHeight: 1.8, marginBottom: '1.25rem' }}>
@@ -132,9 +124,9 @@ export default function NDISPage() {
         tone="sky"
         flip
         image={{
-          src: '/photos/cutouts/white.png',
+          src: '/photos/cutouts/man-pointing.webp',
           alt: 'A grinning man in a blue hoodie pointing towards you',
-          width: 528, height: 1000, cutout: true,
+          width: 582, height: 1100, blob: 'b', tone: 'sun',
         }}
       />
 

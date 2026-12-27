@@ -41,9 +41,9 @@ export default function ContactPage() {
         lede="Whether you're a new participant, a family member, or a support coordinator, reach out for a free, no-obligation conversation."
         tone="lime"
         image={{
-          src: '/photos/cutouts/grey.png',
+          src: '/photos/cutouts/man-delighted.webp',
           alt: 'A man laughing with both hands on his cheeks',
-          width: 760, height: 978, cutout: true,
+          width: 855, height: 1100, crop: true,
         }}
       />
 
@@ -153,7 +153,7 @@ export default function ContactPage() {
               </dl>
             </div>
             <figure className="visit-card">
-              <div className="arch visit-photo">
+              <div className="photo-round visit-photo">
                 <Image
                   src="/photos/suburb-aerial-hd.jpg"
                   alt="Aerial view of tree-lined suburban streets and rooftops"

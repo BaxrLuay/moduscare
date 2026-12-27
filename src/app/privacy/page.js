@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       intro="Your privacy is not a formality to us. As an NDIS provider we are trusted with some of the most sensitive information a person can share, and we treat that trust as a core part of the care we deliver."
-      updated="27 December 2026"
+      updated="28 December 2026"
     >
       <h2>1. Who we are</h2>
       <p>
@@ -107,8 +107,9 @@ export default function PrivacyPage() {
       <h2>11. This website</h2>
       <p>
         Our website collects only what you choose to submit through its forms. Forms, and any files you
-        attach, are emailed to our team and kept in our Google Workspace account. Google may store or
-        process that information on servers outside Australia. If you would rather not send details
+        attach, are sent through our website host's mail server, emailed to our team and kept in our
+        Google Workspace account. Google may store or process that information on servers outside
+        Australia. If you would rather not send details
         online, call us instead.
       </p>
       <p>

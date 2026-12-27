@@ -1,10 +1,10 @@
 import { Suspense } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import Accordion from '@/components/Accordion'
 import ScrollReveal from '@/components/ScrollReveal'
 import Icon from '@/components/Icon'
 import CheckList from '@/components/CheckList'
+import CutOut from '@/components/CutOut'
 import PageHero from '@/components/PageHero'
 import ApplicationForm from './ApplicationForm'
 import { JOBS } from '@/data/jobs'
@@ -56,9 +56,9 @@ export default function CareersPage() {
         tone="coral"
         flip
         image={{
-          src: '/photos/support-chat-hd.jpg',
-          alt: 'A smiling older man in glasses chatting from his couch at home',
-          width: 2400, height: 1600, position: '62% center',
+          src: '/photos/cutouts/man-older.webp',
+          alt: 'A smiling older man in glasses and a striped shirt',
+          width: 1104, height: 1100, blob: 'c',
         }}
       >
         <a href="#roles" className="btn" style={{ marginTop: '2rem' }}>
@@ -157,15 +157,11 @@ export default function CareersPage() {
               ]} />
             </ScrollReveal>
             <ScrollReveal delay={120}>
-              <div className="arch" style={{ aspectRatio: '4 / 4.2', maxWidth: 440, marginLeft: 'auto' }}>
-                <Image
-                  src="/brand_assets/people_with_backgrounds/red background.jpg"
-                  alt="A man in dark glasses and an orange polo, chin resting on his hand"
-                  width={560}
-                  height={600}
-                  style={{ objectPosition: 'center 15%' }}
-                />
-              </div>
+              <CutOut
+                src="/photos/cutouts/man-dark-glasses.webp"
+                alt="A man in dark glasses and an orange polo, chin resting on his hand"
+                width={836} height={1100} tone="lime" blob="b" crop className="cutout--section"
+              />
             </ScrollReveal>
           </div>
         </div>

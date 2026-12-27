@@ -13,6 +13,9 @@ const fail = (status, message) => Response.json({ ok: false, message }, { status
 // instance counts on its own: enough to slow a simple bot, not a real attack.
 const WINDOW = 10 * 60 * 1000
 const LIMIT = 10
+// Behind some hosts every visitor shows up as the server itself, so they share a bigger limit.
+const SHARED_LIMIT = 60
+const SHARED = /^(unknown|::1|(::ffff:)?127\..*)$/
 const hits = new Map()
 function tooMany(ip) {
   const now = Date.now()
@@ -20,7 +23,7 @@ function tooMany(ip) {
   const recent = (hits.get(ip) ?? []).filter(t => now - t < WINDOW)
   recent.push(now)
   hits.set(ip, recent)
-  return recent.length > LIMIT
+  return recent.length > (SHARED.test(ip) ? SHARED_LIMIT : LIMIT)
 }
 
 // Check the first bytes, so a renamed program can't pass as a PDF.

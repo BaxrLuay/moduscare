@@ -23,9 +23,9 @@ export default function ReferralPage() {
         lede="For yourself, someone in your family, or someone you work with. Four short steps, and you can go back and change anything before you send it."
         tone="teal"
         image={{
-          src: '/photos/service-behaviour.jpg',
-          alt: 'A young man on a sofa talking with a man in glasses',
-          width: 2400, height: 1600, position: '90% center',
+          src: '/photos/cutouts/man-young.webp',
+          alt: 'A young man in a green shirt, sitting and talking',
+          width: 808, height: 957, blob: 'b', tone: 'lime',
         }}
       />
 

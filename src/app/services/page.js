@@ -28,9 +28,9 @@ export default function ServicesPage() {
         lede={`We offer ${SERVICES.length} person-centred NDIS supports across ${AREA_COUNT} areas: daily living, community, therapeutic supports and coordination.`}
         tone="sun"
         image={{
-          src: '/photos/participant-laughing-hd.jpg',
+          src: '/photos/cutouts/man-wheelchair.webp',
           alt: 'A young man in a blue shirt laughing as he sits in his wheelchair',
-          width: 2087, height: 2400, position: 'center top',
+          width: 1073, height: 1100, blob: 'a',
         }}
       />
 

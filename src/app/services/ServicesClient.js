@@ -15,7 +15,7 @@ const INCLUDED = [
 ]
 
 // Every service has its own photo in the expanded detail panel, keyed by service id.
-// `pos` keeps the subject in frame in both the arch and the wide phone crop.
+// `pos` keeps the subject in frame in both the tall and the wide phone crop.
 const SERVICE_PHOTOS = {
   'support-coord':   { src: '/photos/coordination-planner-hd.jpg', w: 2400, h: 1600, pos: 'center', alt: 'An open monthly planner with two felt-tip pens' },
   community:         { src: '/photos/community-fishing-hd.jpg', w: 1586, h: 2400, pos: 'center 60%', alt: 'Three men fishing from a waterfront railing, one of them in a wheelchair' },
@@ -87,7 +87,7 @@ function Spotlight({ svc }) {
       <Link href="/contact" className="btn">Enquire about this service</Link>
       </div>
       {photo && (
-        <div className="arch--low svc-spot-photo">
+        <div className="photo-round svc-spot-photo">
           <Image
             src={photo.src}
             alt={photo.alt}

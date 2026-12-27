@@ -165,65 +165,73 @@ ul.plain-list, ol.plain-list { list-style: none; margin: 0; padding: 0; }
 /* ─── Arch image masks (signature) ─── */
 .arch { overflow: hidden; border-radius: 999px 999px 22px 22px; }
 .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.arch--low { overflow: hidden; border-radius: 340px 340px 22px 22px; }
-.arch--low img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-round { overflow: hidden; border-radius: 28px; }
+.photo-round img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ─── Page hero + breadcrumb ─── */
-/* An outlined panel in the page's colour, inset like the nav bar. The round
-   porthole hangs off its bottom edge into the section's own padding. */
+/* A full-width wash of the page's colour with a curved foot. The person is a
+   free-standing cut-out whose lower edge is hidden by that curve. */
 .page-hero {
-  --hang: 0px;
-  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(.75rem, 2.5vw, 1.5rem) calc(var(--hang) + .5rem);
+  position: relative; overflow: hidden;
+  padding: clamp(2rem, 4vw, 3.25rem) 0 calc(var(--wave-h) + 1.75rem);
+  background: linear-gradient(100deg, var(--color-paper) 0%, var(--tone-soft) 62%);
   color: var(--color-ink);
 }
-.page-hero--image { --hang: 56px; }
-.page-hero-panel {
-  position: relative;
-  max-width: 1200px; margin-inline: auto;
-  padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.25rem, 4.2vw, 3.25rem);
-  background: var(--tone-soft);
-  border: 2.5px solid var(--color-ink);
-  border-radius: 30px 38px 28px 34px;
-  box-shadow: 8px 8px 0 var(--tone);
+.page-hero::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--wave-h); z-index: 3;
+  background: var(--color-paper); pointer-events: none;
+  -webkit-mask: var(--hero-wave) center / 100% 100% no-repeat; mask: var(--hero-wave) center / 100% 100% no-repeat;
 }
-.page-hero--image .page-hero-panel {
-  display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 350px);
-  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
-  padding-right: clamp(2rem, 6vw, 5rem);
+.page-hero-inner { position: relative; }
+.page-hero--image .page-hero-inner {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(1.5rem, 4vw, 4rem); align-items: center; min-height: clamp(330px, 34vw, 430px);
 }
-.page-hero--flip .page-hero-panel {
-  grid-template-columns: clamp(280px, 28vw, 350px) minmax(0, 1fr);
-  padding-right: clamp(1.25rem, 4.2vw, 3.25rem); padding-left: clamp(2rem, 6vw, 5rem);
+.page-hero--flip .page-hero-inner { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.page-hero--flip .cutout { order: -1; }
+.page-hero-text { position: relative; z-index: 4; }
+/* stands on the hero's bottom edge, behind the curve */
+.page-hero .cutout {
+  align-self: end; justify-self: center; width: 100%; max-width: 470px; height: clamp(360px, 38vw, 480px);
+  margin-bottom: calc(-1 * (var(--wave-h) + 1.75rem));
 }
-.page-hero--flip .porthole { order: -1; }
-.page-hero-text { position: relative; z-index: 1; }
 
-.porthole {
-  --rim: 2.5px;
-  position: relative; width: 100%; aspect-ratio: 1; align-self: end;
-  /* drop past the panel's padding and edge */
-  margin-bottom: calc(-1 * (clamp(1.75rem, 4vw, 3.25rem) + var(--hang)));
+/* ─── Cut-out people on paint blobs ─── */
+:root {
+  --hero-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 150 52, 300 46, 470 26 C 640 6, 780 16, 960 36 C 1140 56, 1290 52, 1440 22 V60 H0 Z'/%3E%3C/svg%3E");
+  --blob-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M203 8 C 268 0, 316 36, 352 84 C 392 138, 408 206, 386 272 C 362 344, 300 396, 214 396 C 132 398, 56 372, 22 304 C -8 244, 4 190, 34 142 C 62 98, 72 72, 112 40 C 138 18, 168 12, 203 8 Z'/%3E%3C/svg%3E");
+  --blob-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M150 18 C 206 -8, 262 10, 302 44 C 336 74, 374 88, 390 146 C 408 212, 394 284, 352 334 C 310 384, 240 402, 170 394 C 100 386, 38 356, 14 292 C -10 226, 6 174, 26 128 C 48 78, 92 44, 150 18 Z'/%3E%3C/svg%3E");
+  --blob-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M236 14 C 304 14, 354 58, 376 118 C 400 180, 402 250, 370 308 C 338 366, 274 392, 200 394 C 128 398, 62 390, 26 330 C -6 274, 0 204, 20 146 C 38 96, 62 88, 100 60 C 142 28, 180 12, 236 14 Z'/%3E%3C/svg%3E");
 }
-.porthole--cutout { margin-top: 3.5rem; }
-.porthole-glass, .porthole-rim { position: absolute; inset: 0; border-radius: 50%; border: var(--rim) solid var(--color-ink); }
-.porthole-glass { background: var(--tone); box-shadow: 0 0 0 9px var(--color-surface), 0 0 0 11.5px var(--color-ink); }
-/* photos fill the circle, so no colour should fringe the rim */
-.porthole:not(.porthole--cutout) .porthole-glass { background: var(--color-ink); }
-.porthole-view { position: absolute; inset: var(--rim); border-radius: 50%; overflow: hidden; }
-.porthole-view img { width: 100%; height: 100%; object-fit: cover; }
-/* Cut-outs: the view runs past the top of the circle but keeps its round
-   bottom, and the rim is redrawn over the lower half only. */
-.porthole--cutout .porthole-view { top: -20%; border-radius: 0 0 50% 50% / 0 0 41.67% 41.67%; }
-.porthole--cutout .porthole-view img { object-position: 50% 0; }
-.porthole-rim { pointer-events: none; }
-.porthole--cutout .porthole-rim { clip-path: inset(50% 0 0 0); }
+.cutout { position: relative; --blob: var(--blob-a); }
+.cutout--b { --blob: var(--blob-b); }
+.cutout--c { --blob: var(--blob-c); }
+.cutout-blob {
+  position: absolute; inset: 15% 0 -4%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M4 40 C 20 10, 36 10, 44 30 S 70 54, 80 30 S 104 6, 116 26' fill='none' stroke='white' stroke-opacity='.34' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 150px 76px,
+    var(--tone);
+  -webkit-mask: var(--blob) center / 100% 100% no-repeat; mask: var(--blob) center / 100% 100% no-repeat;
+}
+.cutout-person { position: absolute; inset: 0; z-index: 1; }
+.cutout-person img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+/* free above the blob's widest point, trimmed to the blob below it */
+.cutout--crop .cutout-person {
+  bottom: -4%;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 58% no-repeat, var(--blob) bottom / 100% 82% no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% 58% no-repeat, var(--blob) bottom / 100% 82% no-repeat;
+}
+.cutout--crop .cutout-person img { object-fit: cover; object-position: 50% 0; }
+/* inside page sections the cut-out stands on its own blob */
+.cutout--section { width: 100%; max-width: 470px; aspect-ratio: 1 / 1.02; margin-inline: auto; }
+.cutout--section .cutout-blob { bottom: 0; }
 
 .tone-sun   { --tone: var(--color-sun);   --tone-soft: var(--color-sun-soft); }
 .tone-lime  { --tone: var(--color-lime);  --tone-soft: var(--color-lime-soft); }
 .tone-coral { --tone: var(--color-coral); --tone-soft: var(--color-coral-soft); }
 .tone-sky   { --tone: var(--color-sky);   --tone-soft: var(--color-sky-soft); }
 .tone-teal  { --tone: var(--color-teal);  --tone-soft: var(--color-cloud); }
-.page-hero--compact .page-hero-panel { padding-block: clamp(1.5rem, 3.5vw, 2.5rem); }
+.page-hero--compact { padding-top: clamp(1.5rem, 3.5vw, 2.5rem); }
 .page-hero h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); margin-bottom: 1rem; }
 .page-hero--compact h1 { font-size: clamp(2.1rem, 4.5vw, 3rem); margin-bottom: .75rem; }
 .page-hero-lede { font-size: 1.1rem; line-height: 1.7; max-width: 58ch; margin: 0 0 .75rem; }
@@ -1082,32 +1090,6 @@ main > :last-child { border-bottom: var(--wave-h) solid transparent; }
 .band--soft-sun { background: var(--color-sun-soft); }
 .band--soft-coral { background: var(--color-coral-soft); }
 
-/* ─── Art: arch blob with a cut-out person breaking out of the top ─── */
-.art { position: relative; width: 100%; max-width: 470px; margin-left: auto; aspect-ratio: 1 / 1.08; }
-.art-blob {
-  position: absolute; left: 4%; right: 4%; bottom: 0; top: 22%;
-  background: var(--tone, var(--color-sun));
-  border-radius: 999px 999px 32px 32px;
-  overflow: hidden;
-}
-/* faint squiggle texture inside the blob */
-.art-blob::after {
-  content: ''; position: absolute; inset: 0; opacity: .22;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M4 40 C 20 10, 36 10, 44 30 S 70 54, 80 30 S 104 6, 116 26' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 140px 70px;
-}
-.art-person { position: absolute; left: 8%; right: 8%; top: 0; bottom: 0; z-index: 1; }
-.art-person img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
-.art-photo {
-  position: absolute; left: 8%; right: 8%; top: 10%; bottom: 0; z-index: 1;
-  border-radius: 999px 999px 28px 28px; overflow: hidden;
-  border: 6px solid var(--color-surface);
-  box-shadow: 0 24px 50px -30px oklch(25% 0.035 210 / .6);
-}
-.art-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.art--photo .art-blob { top: 0; left: 0; right: 16%; bottom: 12%; }
-.art--photo .art-photo { left: 14%; right: 0; top: 9%; }
-
 .sticker {
   position: absolute; z-index: 3; left: -2%; bottom: 14%;
   display: inline-flex; align-items: center; gap: .45rem;
@@ -1119,48 +1101,35 @@ main > :last-child { border-bottom: var(--wave-h) solid transparent; }
 }
 .sticker svg { color: var(--color-sun); }
 
-/* ─── Hero (home): centred poster ─── */
+/* ─── Hero (home): centred words over a row of cut-out people ─── */
 .hero-home {
-  position: relative; overflow: hidden; text-align: center;
+  position: relative; overflow: hidden; isolation: isolate; text-align: center;
   background:
     radial-gradient(50% 60% at 50% 78%, var(--color-sun-soft) 0%, transparent 75%),
     linear-gradient(135deg, var(--color-paper) 0%, var(--color-coral-soft) 100%);
-  padding-block: clamp(2.5rem, 5vw, 3.75rem) calc(var(--wave-h) + 2.25rem);
+  padding-block: clamp(2.5rem, 5vw, 3.75rem) 0;
 }
 .hero-home h1 { font-size: clamp(2.7rem, 6.6vw, 4.9rem); margin-bottom: 1.4rem; }
 .hero-lede { font-size: 1.25rem; max-width: 56ch; margin: 0 auto 1.75rem; }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-.hero-panels {
-  display: grid; grid-template-columns: 1fr 1.16fr 1fr; align-items: end;
-  gap: clamp(.6rem, 2.4vw, 1.75rem);
-  max-width: 960px; margin: clamp(4rem, 7vw, 5.5rem) auto 0;
+/* People overlap like a group photo; the next section's wave hides their feet. */
+.hero-people {
+  display: grid; grid-template-columns: 1fr 1.04fr 1fr; align-items: end;
+  max-width: 1040px; height: clamp(180px, 40vw, 500px); margin: clamp(1.25rem, 3vw, 2.25rem) auto 0;
 }
-.hero-panel {
-  position: relative; aspect-ratio: 1 / .86;
-  background: var(--tone); border: 2.5px solid var(--color-ink);
-  border-radius: 24px 30px 22px 28px;
-  box-shadow: 7px 7px 0 var(--accent);
-  transform: rotate(-2.4deg);
-  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
-}
-.hero-panel:nth-child(2) { transform: rotate(.8deg); }
-.hero-panel:nth-child(3) { transform: rotate(2.4deg); }
-.hero-panel:hover { transform: translateY(-6px) rotate(0deg); }
-/* squiggle texture, shared look with the arch blobs */
-.hero-panel::before {
-  content: ''; position: absolute; inset: 0; opacity: .3;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M4 40 C 20 10, 36 10, 44 30 S 70 54, 80 30 S 104 6, 116 26' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 140px 70px;
-}
-/* the person is cropped by the panel's sides and foot, but not its top */
-.hero-panel-view { position: absolute; inset: -20% 0 0; overflow: hidden; border-radius: 0 0 20px 26px; }
-.hero-panel-view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.hero-people .cutout { height: 90%; margin-inline: -5%; }
+.hero-people .cutout:nth-child(2) { height: 100%; }
+.hero-people .cutout:not(:nth-child(2)) .cutout-person { z-index: 2; }
+.hero-people .cutout-blob { inset: 20% 2% -10%; }
+/* he was photographed from further back, so bring him up to the others' size */
+.hero-people .cutout:nth-child(3) img { object-fit: cover; object-position: 50% 0; }
 .hero-mark { position: relative; white-space: nowrap; color: var(--color-teal-deep); }
 .hero-mark::after {
   content: ''; position: absolute; left: -2%; right: -2%; bottom: -.12em; height: .32em; z-index: -1;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C 50 4, 120 4, 197 10' fill='none' stroke='%23f2c230' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
 }
 .hero-trust {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; margin: 2.25rem 0 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; margin: 1.5rem 0 0;
   font-family: var(--font-ui); font-weight: 600; font-size: 1.05rem;
 }
 .hero-trust > span { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
@@ -1271,13 +1240,11 @@ main > :last-child { border-bottom: var(--wave-h) solid transparent; }
 
 .photo-panel {
   width: 82%; aspect-ratio: 4 / 3; overflow: hidden;
-  border: 2.5px solid var(--color-ink); border-radius: 22px 28px 20px 26px;
-  box-shadow: 6px 6px 0 var(--accent);
-  transform: rotate(-3deg);
+  border: 7px solid var(--color-paper); border-radius: 30px;
 }
 .photo-panel img { width: 100%; height: 100%; object-fit: cover; }
-.photo-panel:nth-child(2) { margin: -1.6rem 0 0 auto; transform: rotate(2.5deg); position: relative; }
-.photo-panel:nth-child(3) { margin-top: -1.6rem; transform: rotate(-1.5deg); position: relative; }
+.photo-panel:nth-child(2) { margin: -1.6rem 0 0 auto; position: relative; }
+.photo-panel:nth-child(3) { margin-top: -1.6rem; position: relative; }
 
 /* ─── Why cards (stats) ─── */
 .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
@@ -1336,7 +1303,6 @@ li:nth-child(even) > * > .why-card:hover { transform: translate(-3px, -4px) rota
 .intro-center p { margin-inline: auto; }
 
 @media (max-width: 880px) {
-  .art { margin-inline: auto; max-width: 380px; }
   .area-layout { grid-template-columns: 1fr; }
   .photo-stack { display: flex; }
   .photo-panel, .photo-panel:nth-child(n) { flex: 1; width: auto; margin: 0; }
@@ -1348,8 +1314,8 @@ li:nth-child(even) > * > .why-card:hover { transform: translate(-3px, -4px) rota
 @media (max-width: 640px) {
   .stat-grid { gap: 1rem; }
   .stat-grid .why-card { padding: 1.2rem 1rem; }
-  .hero-panel { border-radius: 16px 20px 15px 18px; box-shadow: 4px 4px 0 var(--accent); }
-  .hero-panel-view { border-radius: 0 0 13px 16px; }
+  .hero-people { height: 52vw; margin-inline: -.5rem; }
+  .hero-people .cutout { margin-inline: -13%; }
   .area-row { grid-template-columns: 54px minmax(0, 1fr) auto; padding-inline: .25rem; }
   .area-num, .area-count { display: none; }
   .loc-list .loc-soon { grid-template-columns: 1fr; row-gap: .5rem; }
@@ -1358,7 +1324,7 @@ li:nth-child(even) > * > .why-card:hover { transform: translate(-3px, -4px) rota
 }
 
 /* Background doodles sit behind the section's content (hidden on phones). */
-.band > .doodle, .page-hero-panel > .doodle, .hero-home > .doodle { z-index: 0; }
+.band > .doodle, .page-hero-inner > .doodle, .hero-home > .doodle { z-index: 0; }
 .band > .wrap, .hero-home > .wrap { position: relative; z-index: 1; }
 .split--reviews { grid-template-columns: .8fr 1.2fr; }
 @media (max-width: 880px) {
@@ -1388,11 +1354,10 @@ li:nth-child(even) > * > .why-card:hover { transform: translate(-3px, -4px) rota
   .loc-panel { grid-template-columns: 1fr; }
   .loc-photo { border-right: 0; border-bottom: 2.5px solid var(--color-ink); }
   .svc-spot { grid-template-columns: 1fr; }
-  .page-hero--image .page-hero-panel { grid-template-columns: 1fr; gap: 1.5rem; padding-inline: clamp(1.25rem, 4.2vw, 3.25rem); }
-  .page-hero--flip .porthole { order: 0; }
-  .porthole { width: 240px; justify-self: center; }
-  .porthole:not(.porthole--cutout) { margin-top: 1rem; }
-  .svc-spot-photo { justify-self: start; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 200px 200px 18px 18px; }
+  .page-hero--image .page-hero-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+  .page-hero--flip .cutout { order: 0; }
+  .page-hero .cutout { max-width: 360px; height: 340px; }
+  .svc-spot-photo { justify-self: start; max-width: 100%; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 768px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }

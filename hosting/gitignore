@@ -1,0 +1,7 @@
+# Made by cPanel on the server
+/node_modules
+/tmp
+/logs
+/public
+*.log
+.env*
