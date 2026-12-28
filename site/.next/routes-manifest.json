@@ -81,10 +81,16 @@
       "namedRegex": "^/contact(?:/)?$"
     },
     {
-      "page": "/icon.ico",
-      "regex": "^/icon\\.ico(?:/)?$",
+      "page": "/icon1.png",
+      "regex": "^/icon1\\.png(?:/)?$",
       "routeKeys": {},
-      "namedRegex": "^/icon\\.ico(?:/)?$"
+      "namedRegex": "^/icon1\\.png(?:/)?$"
+    },
+    {
+      "page": "/icon2.png",
+      "regex": "^/icon2\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon2\\.png(?:/)?$"
     },
     {
       "page": "/ndis",
