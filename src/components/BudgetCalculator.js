@@ -23,6 +23,7 @@ const RATE_LABELS = [
 const MAX_DAY = 24
 const MAX_HOLIDAY = 300
 const WEEKS = 52
+const EMPTY_WEEK = DAYS.map(() => 0)
 
 const money = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' })
 const fmt = (n) => money.format(n)
@@ -61,12 +62,9 @@ function Stepper({ value, max, label, onChange }) {
 
 export default function BudgetCalculator() {
   const [supportId, setSupportId] = useState(CALC_SUPPORTS[0].id)
-  // Each kind of support keeps its own week, so switching back loses nothing.
-  const [week, setWeek] = useState({
-    byDay: [2, 0, 2, 0, 2, 3, 0],
-    flat:  [0, 1, 0, 0, 0, 0, 0],
-    night: [0, 0, 0, 0, 1, 1, 0],
-  })
+  // Every week starts empty. Each kind of support keeps its own, so switching
+  // back loses nothing.
+  const [week, setWeek] = useState({ byDay: EMPTY_WEEK, flat: EMPTY_WEEK, night: EMPTY_WEEK })
   const [holidayHours, setHolidayHours] = useState(0)
 
   const support = CALC_SUPPORTS.find(s => s.id === supportId) ?? CALC_SUPPORTS[0]
