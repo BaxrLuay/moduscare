@@ -4,6 +4,7 @@
   "/about/page": "/about",
   "/accessibility/page": "/accessibility",
   "/api/forms/[form]/route": "/api/forms/[form]",
+  "/apple-icon.png/route": "/apple-icon.png",
   "/careers/page": "/careers",
   "/contact/page": "/contact",
   "/favicon.ico/route": "/favicon.ico",

@@ -4,6 +4,7 @@
   "/about/page": "app/about/page.js",
   "/accessibility/page": "app/accessibility/page.js",
   "/api/forms/[form]/route": "app/api/forms/[form]/route.js",
+  "/apple-icon.png/route": "app/apple-icon.png/route.js",
   "/careers/page": "app/careers/page.js",
   "/contact/page": "app/contact/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
