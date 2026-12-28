@@ -549,6 +549,13 @@ button.planner-day:hover .planner-tick { background: var(--color-sun); }
 .tab-btn[data-active="true"], .tab-btn[aria-selected="true"] {
   background: var(--color-teal); color: var(--color-paper);
 }
+/* Phones: an even two-column grid, so wrapped pills never sit ragged in the
+   box. With an odd number of tabs the first one takes a full row. */
+@media (max-width: 640px) {
+  .tab-list { display: grid; grid-template-columns: 1fr 1fr; border-radius: 30px; }
+  .tab-btn { padding-inline: .75rem; line-height: 1.25; border-radius: 26px; }
+  .tab-btn:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
 
 /* ─── Accordion (list style) ─── */
 .accordion-item { border-bottom: 1px solid var(--color-mist); }
@@ -643,6 +650,24 @@ button.planner-day:hover .planner-tick { background: var(--color-sun); }
 .price-table tbody tr:hover > * { background: var(--color-cloud); }
 .price-rate { font-family: var(--font-display); font-weight: 700; color: var(--color-teal-deep); }
 .table-scroll { overflow-x: auto; }
+/* Phones: each row becomes a small block (name and rate, then note and
+   category), so no price is cut off at the edge. The roles in the markup keep
+   it a table for screen readers. */
+@media (max-width: 640px) {
+  .table-scroll { position: relative; }
+  .price-table, .price-table tbody { display: block; }
+  .price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .price-table tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem;
+    padding: .85rem 0; border-bottom: 1px solid var(--color-mist);
+  }
+  .price-table tbody tr:first-child { border-top: 2px solid var(--color-ink); }
+  .price-table td, .price-table tbody th { padding: 0; border: 0; }
+  .price-table tbody th { font-size: 1rem; text-wrap: balance; }
+  .price-table .price-rate { grid-area: 1 / 2; font-size: 1.05rem; text-align: right; }
+  .price-table .price-note { grid-area: 2 / 1; }
+  .price-table .price-cat { grid-area: 2 / 2; text-align: right; }
+}
 
 /* ─── Nav: a floating comic-panel bar ─── */
 .nav-wrap {
@@ -857,7 +882,7 @@ button.planner-day:hover .planner-tick { background: var(--color-sun); }
   max-width: 34ch;
   text-wrap: balance;
 }
-.stats-sentence strong { color: var(--color-teal-deep); font-weight: 800; }
+.stats-sentence strong { color: var(--color-teal-deep); font-weight: 800; white-space: nowrap; }
 
 /* ─── Locations: one panel, photo beside a list of states ─── */
 .loc-panel {
@@ -1336,6 +1361,13 @@ li:nth-child(even) > * > .why-card:hover { transform: translate(-3px, -4px) rota
 }
 
 /* ─── Responsive ─── */
+/* Phones: side-by-side buttons and choice chips fill their row, so the ones
+   that wrap line up instead of ending at different widths. */
+@media (max-width: 480px) {
+  main div:has(> .btn + .btn) > .btn, .planner-chip { flex: 1 1 auto; }
+  .planner-chip span { justify-content: center; text-align: center; }
+  .planner-chip input:checked + span { transform: none; }
+}
 @media (max-width: 1160px) {
   .doodle--wide { display: none; } /* no room beside the hero headline */
 }

@@ -232,21 +232,21 @@ export default function NDISPage() {
             </p>
           </ScrollReveal>
           <div className="table-scroll">
-            <table className="price-table">
+            <table className="price-table" role="table">
               <caption className="sr-only">NDIS support rates, {PRICE_GUIDE_YEAR}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Support type</th>
-                  <th scope="col">Category</th>
-                  <th scope="col">Rate</th>
-                  <th scope="col">Notes</th>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Support type</th>
+                  <th scope="col" role="columnheader">Category</th>
+                  <th scope="col" role="columnheader">Rate</th>
+                  <th scope="col" role="columnheader">Notes</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {PRICING_ROWS.map(row => (
-                  <tr key={row.support}>
-                    <th scope="row">{row.support}</th>
-                    <td>
+                  <tr key={row.support} role="row">
+                    <th scope="row" role="rowheader">{row.support}</th>
+                    <td className="price-cat" role="cell">
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '.4rem', whiteSpace: 'nowrap', fontSize: '.88rem' }}>
                         <span aria-hidden="true" style={{
                           width: 8, height: 8, borderRadius: 999,
@@ -255,8 +255,8 @@ export default function NDISPage() {
                         {row.cat}
                       </span>
                     </td>
-                    <td className="price-rate">{row.rate}</td>
-                    <td className="text-soft" style={{ fontSize: '.88rem' }}>{row.note}</td>
+                    <td className="price-rate" role="cell">{row.rate}</td>
+                    <td className="price-note text-soft" role="cell" style={{ fontSize: '.88rem' }}>{row.note}</td>
                   </tr>
                 ))}
               </tbody>
