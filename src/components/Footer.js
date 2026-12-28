@@ -26,7 +26,8 @@ const SOCIALS = [
 ]
 
 export default function Footer() {
-  const year = new Date().getFullYear()
+  // 2027 at the least; later years come in with each new build.
+  const year = Math.max(2027, new Date().getFullYear())
 
   return (
     <footer className="band--ink site-footer wave-top wave-top--flip">
