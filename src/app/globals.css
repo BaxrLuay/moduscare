@@ -1358,15 +1358,16 @@ li:nth-child(even) > * > .why-card:hover { transform: translate(-3px, -4px) rota
   .doodle--hide-sm { display: none; }
 }
 
-/* Background doodles sit behind the section's content (hidden on phones). */
+/* Background doodles sit behind the section's content (hidden on phones and tablets). */
 .band > .doodle, .page-hero-inner > .doodle, .hero-home > .doodle { z-index: 0; }
 .band > .wrap, .hero-home > .wrap { position: relative; z-index: 1; }
 .split--reviews { grid-template-columns: .8fr 1.2fr; }
 @media (max-width: 880px) {
   .split--reviews { grid-template-columns: 1fr; }
+  .band > .doodle { display: none; } /* the columns stack, so these would run through the text */
 }
 @media (max-width: 640px) {
-  .band > .doodle, .hero-home > .doodle { display: none; }
+  .hero-home > .doodle { display: none; }
 }
 
 /* ─── Responsive ─── */

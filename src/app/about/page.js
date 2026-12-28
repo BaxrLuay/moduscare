@@ -96,8 +96,13 @@ export default function AboutPage() {
       <section className="band band--soft-sun wave-top">
         <div className="wrap">
           <ScrollReveal className="intro-center">
-            <Doodle kind="star" color="var(--color-coral)" size={32} twinkle depth={12} style={{ left: '8%', top: 0 }} className="doodle--hide-sm" />
-            <h2 style={{ margin: 0 }}>What drives everything we do</h2>
+            {/* the star hangs off the words themselves, so it can't land on them */}
+            <h2 style={{ margin: 0 }}>
+              <span style={{ position: 'relative', display: 'inline-block' }}>
+                <Doodle kind="star" color="var(--color-coral)" size={32} twinkle depth={8} style={{ left: -58, top: '-.1em' }} className="doodle--hide-sm" />
+                What drives everything we do
+              </span>
+            </h2>
           </ScrollReveal>
           <ul className="grid-3 plain-list">
             {PURPOSE.map((card, i) => (
