@@ -282,6 +282,7 @@ export default function NDISPage() {
           ))}
           <Suspense fallback={null}>
             <Tabs
+              swipe
               paramKey="tab"
               tabs={[
                 { label: 'Participants & families', hash: 'participants', content: participantContent },

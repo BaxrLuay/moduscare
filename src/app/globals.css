@@ -556,6 +556,10 @@ button.planner-day:hover .planner-tick { background: var(--color-sun); }
   .tab-btn { padding-inline: .75rem; line-height: 1.25; border-radius: 26px; }
   .tab-btn:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 }
+/* a panel reached by swiping slides in from the side it came from */
+[role="tabpanel"][data-slide] { animation: tab-slide .35s cubic-bezier(.22,1,.36,1); --from: 36px; }
+[role="tabpanel"][data-slide="left"] { --from: -36px; }
+@keyframes tab-slide { from { opacity: 0; transform: translateX(var(--from)); } }
 
 /* ─── Accordion (list style) ─── */
 .accordion-item { border-bottom: 1px solid var(--color-mist); }
@@ -1193,10 +1197,15 @@ main > .wave-top, main > :last-child { background-origin: border-box; }
 
 /* ─── Reviews carousel ─── */
 .reviews { position: relative; z-index: 1; }
-.reviews-viewport { overflow: hidden; border-radius: 28px; }
-.reviews-track { display: flex; transition: transform .8s cubic-bezier(.65,0,.35,1); }
+.reviews-viewport {
+  overflow-x: auto; overflow-y: hidden; border-radius: 28px;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.reviews-viewport::-webkit-scrollbar { display: none; }
+.reviews-track { display: flex; }
 .review-card {
   flex: 0 0 100%; margin: 0;
+  scroll-snap-align: start; scroll-snap-stop: always;
   background: var(--color-surface); border-radius: 28px;
   border: 2px solid var(--color-ink); border-bottom-width: 7px;
   padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 5vw, 3.5rem);

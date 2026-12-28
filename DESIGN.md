@@ -67,7 +67,7 @@ Custom inline SVG set in `src/components/Icon.js` (~43 glyphs): 24px grid, strok
 - `.area-index` / `.area-row` (home): numbered, ruled list of the service areas from `SERVICE_AREAS`: number, colour chip, name, blurb, count, arrow. A stack of three rounded `.photo-panel`s sits beside it.
 - `.why-card`: stat or value card. On the home page four of them form the 2x2 `.stat-grid`.
 - `.mosaic` tiles cycle sun / lime / coral / sky tints and lift on hover.
-- `ReviewCarousel`: one review at a time on the lime band, gliding sideways every 7s. WAI-ARIA carousel: visible pause button, stops on hover or focus, inactive slides are `inert`, live region only when not rotating.
+- `ReviewCarousel`: one review at a time on the lime band, gliding sideways every 7s. WAI-ARIA carousel: visible pause button, stops on hover or focus, inactive slides are `inert`, live region only when not rotating. The cards sit in a scroll-snap scroller, so touch swipes and trackpads move them too.
 - `.loc-panel` (home): one wide panel, photo on one side, a dashed-rule list of states on the other.
 - `BudgetCalculator` (`.planner`, /ndis#calculator): a "plan your week" board. Support chips (radio group), a Mon-Sun strip with a bar and stepper per day (typed quarter hours allowed), night toggles for sleepovers, public holiday hours per year, and a `.receipt` with line items and weekly, monthly and yearly totals. Bar colours: weekday sky, Saturday sun, Sunday coral, public holiday lime. Below 760px each day becomes a row. Totals are announced through one `role="status"` line.
 - `.cta-panel`: rounded teal gradient panel with a cut-out person breaking out of the top.
@@ -76,7 +76,7 @@ Custom inline SVG set in `src/components/Icon.js` (~43 glyphs): 24px grid, strok
 - Layout: `.wrap` (1160px), `.split` (+`--care`, `--reviews`), `.area-layout`, `.stat-grid`, `.intro-center`, `.svc-grid` + `.svc-spot` (inline expanding panel; modals are banned).
 - Forms: `FormKit` (`Field`, `CheckGroup`, `FormShell`). 16px inputs, hints via `aria-describedby`, `:user-invalid` alert border, autocomplete. In-place `.form-done` confirmation; `.form-error` shows the phone number. Submissions go through `src/lib/submitForm.js` to the `/api/forms/[form]` route, which emails the team.
 - `ReferralForm` (`.ref-board`, /referral): one form in four steps (who, about, supports, contact) with numbered dots, pill choices and a "what happens next" column. Wording and required fields change when people refer themselves. Later steps are disabled until reached, so the browser validates one step at a time.
-- Tabs (`.tab-list`/`.tab-btn`, Tabs.js) and Accordion as before.
+- Tabs (`.tab-list`/`.tab-btn`, Tabs.js) and Accordion as before. `<Tabs swipe>` lets a sideways swipe change tab; keep it off for tabs that hold forms.
 - No toasts: nothing auto-dismisses or times out. The only self-moving content (reviews) has a pause button.
 - Nav: a floating comic-panel bar inset from the edges (sun offset shadow). The current page gets a hand-drawn yellow scribble. Round lime call button beside "Get started". Services opens a full-width panel of area tiles. At <=1080px a "Menu" pill opens a full sheet, rendered outside `<header>`.
 - Home order: poster hero, service index, journey, reviews, why us (text + stats), NDIS band, locations, CTA. This structure is deliberate; don't move reviews back under the hero, and keep the home hero centred.

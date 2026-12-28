@@ -1,8 +1,10 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '@/components/Icon'
 
-// One review at a time, gliding sideways on its own. Follows the WAI-ARIA
+// One review at a time, gliding sideways on its own. The cards sit in a real
+// sideways scroller with snap points, so a swipe or a trackpad moves them too;
+// `index` drives the scroller, and a finished swipe updates `index`. Follows the WAI-ARIA
 // carousel pattern: a visible pause button, rotation stops on hover or focus,
 // hidden slides are inert, and the live region only speaks when not rotating.
 export default function ReviewCarousel({ reviews, label = 'What people say', interval = 7000 }) {
@@ -10,6 +12,9 @@ export default function ReviewCarousel({ reviews, label = 'What people say', int
   const [paused, setPaused] = useState(false)
   const [held, setHeld] = useState(false)
   const [calm, setCalm] = useState(false)
+  const viewport = useRef(null)
+  const touching = useRef(false)
+  const settleTimer = useRef(0)
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -28,6 +33,33 @@ export default function ReviewCarousel({ reviews, label = 'What people say', int
     return () => clearInterval(id)
   }, [rotating, interval, reviews.length])
 
+  // Bring the chosen review into view. After a swipe it is already there.
+  useEffect(() => {
+    const el = viewport.current
+    const left = index * el.clientWidth
+    if (Math.abs(el.scrollLeft - left) > 2) el.scrollTo({ left, behavior: calm ? 'auto' : 'smooth' })
+  }, [index, calm])
+
+  // Once the scroller has come to rest (and no finger is holding it), note
+  // which review it stopped on.
+  const settle = () => {
+    clearTimeout(settleTimer.current)
+    settleTimer.current = setTimeout(() => {
+      const el = viewport.current
+      if (!el || touching.current) return
+      setIndex(Math.min(reviews.length - 1, Math.max(0, Math.round(el.scrollLeft / el.clientWidth))))
+    }, 140)
+  }
+  useEffect(() => () => clearTimeout(settleTimer.current), [])
+
+  const touchStart = () => { touching.current = true; setHeld(true) }
+  const touchEnd = (e) => {
+    if (e.touches.length) return
+    touching.current = false
+    setHeld(e.currentTarget.contains(document.activeElement))
+    settle()
+  }
+
   const go = (step) => setIndex(i => (i + step + reviews.length) % reviews.length)
 
   return (
@@ -35,13 +67,16 @@ export default function ReviewCarousel({ reviews, label = 'What people say', int
       className="reviews"
       aria-roledescription="carousel"
       aria-label={label}
-      onPointerEnter={() => setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHeld(true) }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHeld(false) }}
+      onTouchStart={touchStart}
+      onTouchEnd={touchEnd}
+      onTouchCancel={touchEnd}
       onFocus={() => setHeld(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false) }}
     >
-      <div className="reviews-viewport">
-        <div className="reviews-track" style={{ transform: `translateX(-${index * 100}%)` }} aria-live={rotating ? 'off' : 'polite'}>
+      <div className="reviews-viewport" ref={viewport} onScroll={settle}>
+        <div className="reviews-track" aria-live={rotating ? 'off' : 'polite'}>
           {reviews.map((r, i) => (
             <figure
               key={r.name}

@@ -9,8 +9,12 @@ import { useSearchParams } from 'next/navigation'
 // Callers using paramKey/hash must wrap <Tabs> in <Suspense>.
 // Every panel stays mounted (hidden when inactive), so half-filled forms
 // survive a tab switch and each tab's aria-controls points at a real panel.
-export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
+// `swipe` lets a sideways swipe on a panel move to the next or previous tab.
+// Leave it off for tabs that hold forms, where a stray swipe would get in the way.
+export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab', swipe = false }) {
   const [active, setActive] = useState(defaultTab)
+  const [slide, setSlide] = useState(undefined) // which side a swiped-in panel comes from
+  const panels = useRef(null)
   const baseId = useId()
   const tabRefs = useRef([])
   const searchParams = useSearchParams()
@@ -42,6 +46,53 @@ export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
     window.history.replaceState(null, '', `${window.location.pathname}?${sp}`)
   }
 
+  // Listens on the panels directly because React's touch handlers can't cancel
+  // the browser's own sideways gesture, which goes back a page on some devices.
+  useEffect(() => {
+    const el = panels.current
+    if (!swipe || !el) return
+    let from = null
+
+    const start = (e) => {
+      const t = e.touches[0]
+      // Two fingers or a zoomed-in page means pinching or panning, and the
+      // screen edges belong to the phone's own back gesture.
+      const ignore = e.touches.length > 1 || (window.visualViewport?.scale ?? 1) > 1.05
+        || t.clientX < 24 || t.clientX > window.innerWidth - 24
+      from = ignore ? null : { x: t.clientX, y: t.clientY, step: 0 }
+    }
+    const move = (e) => {
+      if (!from) return
+      const dx = e.touches[0].clientX - from.x
+      const dy = e.touches[0].clientY - from.y
+      if (!from.step && Math.max(Math.abs(dx), Math.abs(dy)) > 6) {
+        from.step = dx < 0 ? 1 : -1
+        // Scrolling the page, or no tab on that side: leave it to the browser.
+        if (Math.abs(dx) < Math.abs(dy) * 1.5 || !tabs[active + from.step]) from = null
+      }
+      if (from?.step && e.cancelable) e.preventDefault()
+    }
+    const end = (e) => {
+      const { x, step } = from ?? {}
+      from = null
+      if (!step || (x - e.changedTouches[0].clientX) * step < 50) return
+      setSlide(step > 0 ? 'right' : 'left')
+      choose(active + step)
+    }
+    const cancel = () => { from = null }
+
+    el.addEventListener('touchstart', start, { passive: true })
+    el.addEventListener('touchmove', move, { passive: false })
+    el.addEventListener('touchend', end)
+    el.addEventListener('touchcancel', cancel)
+    return () => {
+      el.removeEventListener('touchstart', start)
+      el.removeEventListener('touchmove', move)
+      el.removeEventListener('touchend', end)
+      el.removeEventListener('touchcancel', cancel)
+    }
+  })
+
   const onKeyDown = (e) => {
     const last = tabs.length - 1
     const next = {
@@ -52,6 +103,7 @@ export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
     }[e.key]
     if (next === undefined) return
     e.preventDefault()
+    setSlide(undefined)
     choose(next)
     tabRefs.current[next]?.focus()
   }
@@ -70,24 +122,27 @@ export default function Tabs({ tabs, defaultTab = 0, paramKey = 'tab' }) {
             aria-selected={active === i}
             aria-controls={`${baseId}-panel-${i}`}
             tabIndex={active === i ? 0 : -1}
-            onClick={() => choose(i)}
+            onClick={() => { setSlide(undefined); choose(i) }}
             onKeyDown={onKeyDown}
           >
             {tab.label}
           </button>
         ))}
       </div>
-      {tabs.map((tab, i) => (
-        <div
-          key={i}
-          role="tabpanel"
-          id={`${baseId}-panel-${i}`}
-          aria-labelledby={`${baseId}-tab-${i}`}
-          hidden={active !== i}
-        >
-          {tab.content}
-        </div>
-      ))}
+      <div ref={panels}>
+        {tabs.map((tab, i) => (
+          <div
+            key={i}
+            role="tabpanel"
+            id={`${baseId}-panel-${i}`}
+            aria-labelledby={`${baseId}-tab-${i}`}
+            hidden={active !== i}
+            data-slide={active === i ? slide : undefined}
+          >
+            {tab.content}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
