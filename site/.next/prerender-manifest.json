@@ -5,7 +5,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 104960,
+      "htmlSize": 104948,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -33,7 +33,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 9452,
+      "htmlSize": 9150,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -62,7 +62,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 29356,
+      "htmlSize": 29344,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -90,7 +90,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 71792,
+      "htmlSize": 71780,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -118,7 +118,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 41411,
+      "htmlSize": 41399,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -178,7 +178,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 100677,
+      "htmlSize": 100665,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -206,7 +206,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 60284,
+      "htmlSize": 60272,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -230,11 +230,11 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/favicon.ico": {
+    "/icon.ico": {
       "initialHeaders": {
         "cache-control": "public, max-age=0, must-revalidate",
         "content-type": "image/x-icon",
-        "x-next-cache-tags": "_N_T_/layout,_N_T_/favicon.ico/layout,_N_T_/favicon.ico/route,_N_T_/favicon.ico"
+        "x-next-cache-tags": "_N_T_/layout,_N_T_/icon.ico/layout,_N_T_/icon.ico/route,_N_T_/icon.ico"
       },
       "routeType": "route",
       "response": "complete",
@@ -251,7 +251,7 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/favicon.ico",
+      "srcRoute": "/icon.ico",
       "dataRoute": null,
       "allowHeader": [
         "host",
@@ -266,7 +266,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 114053,
+      "htmlSize": 114041,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -294,7 +294,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 49399,
+      "htmlSize": 49387,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -322,7 +322,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 49993,
+      "htmlSize": 49981,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -350,7 +350,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 52693,
+      "htmlSize": 52681,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -378,7 +378,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 42090,
+      "htmlSize": 42078,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -406,8 +406,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "3d355724c22b93eb923178976ce62251",
-    "previewModeSigningKey": "d58e6af488794a6953cc5bd4e4d196feab333a1e1c5a1affd07fa4d9e06a3f3f",
-    "previewModeEncryptionKey": "48ae7f2d9a2589ccff661551e546f0e1e51595f6b5961e17510f32fed2c25a87"
+    "previewModeId": "1a8f08952bbf2a662bf69f7e5d4a97e4",
+    "previewModeSigningKey": "6034f8c0c3cf218c6cbb50b9faa0d2a4f913ef53016c694b072916c30ce90d4b",
+    "previewModeEncryptionKey": "23ab3244140ac42a180b80a3879535ec026ce3b2b3109bf8ec1ff954ec85b85e"
   }
 }
