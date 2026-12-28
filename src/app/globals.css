@@ -696,7 +696,6 @@ button.planner-day:hover .planner-tick { background: var(--color-sun); }
   position: absolute; top: calc(100% + 12px); left: -2.5px; right: -2.5px;
   background: var(--color-surface);
   border: 2.5px solid var(--color-ink); border-radius: 22px 18px 24px 20px;
-  box-shadow: 5px 5px 0 var(--color-coral);
   padding: 1rem;
   z-index: 200;
   opacity: 0; visibility: hidden; transform: translateY(-6px) rotate(-.4deg);
